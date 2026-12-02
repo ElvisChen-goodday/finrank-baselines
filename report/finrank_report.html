@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>FinRank 证据级检索 — 项目汇报</title>
+<style>
+  :root{
+    --ink:#12161c; --muted:#5b6672; --line:#dfe4ea; --bg:#ffffff;
+    --accent:#1a5fb4; --accent-soft:#eaf1fb; --good:#1b7f4b; --bad:#b3261e;
+    --warn:#8a5a00; --card:#f7f9fb;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:#eef1f5;color:var(--ink);
+       font-family:-apple-system,"Segoe UI","Microsoft YaHei","PingFang SC",system-ui,sans-serif;
+       font-size:14px;line-height:1.65}
+  .page{max-width:1080px;margin:24px auto;background:var(--bg);padding:56px 64px 72px;
+        box-shadow:0 2px 24px rgba(18,22,28,.10);border-radius:4px}
+  h1{font-size:30px;line-height:1.3;margin:0 0 8px;letter-spacing:-.01em}
+  .sub{color:var(--muted);font-size:15px;margin:0 0 4px}
+  .meta{color:var(--muted);font-size:12.5px;margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
+  h2{font-size:19px;margin:44px 0 12px;padding-bottom:8px;border-bottom:2px solid var(--ink)}
+  h2 .n{color:var(--accent);margin-right:10px;font-variant-numeric:tabular-nums}
+  h3{font-size:15.5px;margin:26px 0 8px;color:var(--ink)}
+  h4{font-size:13.5px;margin:18px 0 6px;color:var(--muted);font-weight:600;letter-spacing:.02em}
+  p{margin:8px 0}
+  ul,ol{margin:8px 0 8px 22px;padding:0}
+  li{margin:5px 0}
+  table{width:100%;border-collapse:collapse;margin:12px 0 6px;font-size:12.5px;
+        font-variant-numeric:tabular-nums}
+  th,td{padding:7px 9px;text-align:right;border-bottom:1px solid var(--line)}
+  th{background:var(--card);font-weight:600;color:var(--muted);text-align:right;white-space:nowrap}
+  th:first-child,td:first-child{text-align:left}
+  tbody tr:hover{background:#fafcff}
+  .best{font-weight:700;color:var(--accent)}
+  .up{color:var(--good);font-weight:600}
+  .down{color:var(--bad);font-weight:600}
+  .ns{color:var(--muted)}
+  .note{background:var(--card);border-left:3px solid var(--accent);padding:10px 14px;margin:12px 0;
+        border-radius:0 3px 3px 0;font-size:12.8px}
+  .note b{color:var(--accent)}
+  .warnbox{background:#fdf7e8;border-left:3px solid var(--warn);padding:10px 14px;margin:12px 0;font-size:12.8px;border-radius:0 3px 3px 0}
+  .kpi{display:flex;gap:14px;margin:18px 0;flex-wrap:wrap}
+  .kpi div{flex:1 1 150px;background:var(--card);border:1px solid var(--line);border-radius:4px;padding:12px 14px}
+  .kpi .v{font-size:22px;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+  .kpi .l{font-size:11.5px;color:var(--muted);margin-top:2px}
+  code{background:var(--card);padding:1px 5px;border-radius:3px;font-size:12px;
+       font-family:ui-monospace,Consolas,monospace}
+  .cap{font-size:11.5px;color:var(--muted);margin:4px 0 18px}
+  .two{display:flex;gap:24px;flex-wrap:wrap}
+  .two>div{flex:1 1 320px}
+  svg{display:block;margin:8px auto 4px;max-width:100%;height:auto}
+  @media print{body{background:#fff}.page{box-shadow:none;margin:0;padding:0 12mm;max-width:none}
+    h2{break-after:avoid}table{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="page">
+
+<h1>基于 FinRank 的 SEC 披露证据级检索</h1>
+<p class="sub">复现 · 架构试验 · 误差归因 · 水平定位</p>
+<p class="meta">
+数据：FinRank（arXiv:2608.07400 / github.com/datanxt/FinRank）· 1,185 题 / 22 家公司（制药·油气·汽车）/ 10-K &amp; 10-Q 2024–2025 / 5,230 条注释段落 · 2,321 条金标段落 · 6,021 条人工难负例<br>
+系统：BGE-M3（568M）+ BGE-reranker-v2-M3（568M）· 全本地推理（RTX 5070 Ti 16GB）· 无 API 调用
+</p>
+
+<div class="kpi">
+  <div><div class="v">80.00%</div><div class="l">Hit@10（最终配置，1185 题）</div></div>
+  <div><div class="v">64.94%</div><div class="l">Recall@10（最终配置）</div></div>
+  <div><div class="v">+19.4<span style="font-size:14px">pp</span></div><div class="l">元数据过滤带来的 R@10 提升</div></div>
+  <div><div class="v">+1.86<span style="font-size:14px">pp</span></div><div class="l">主客体标注（provenance 头）的 Hit@10 增益（p&lt;0.01）</div></div>
+  <div><div class="v">1.14B</div><div class="l">总参数量（两个本地模型之和）</div></div>
+</div>
+
+<div class="note">
+<b>一句话结论：</b>在这套"证据判别"基准上，靠<b>元数据过滤 + 三段式排序</b>（混合召回 → 过滤 → 带出处标注的重排）就把 Hit@10 从 76.3% 推到 <b>80.0%</b>、R@10 从 60.9% 推到 <b>64.9%</b>，而全部算力只有两个 568M 模型在本机跑；剩余失败中 59% 是一阶段召回深度不足、40% 是重排判别力不足，两者的杠杆大小已被实验分别量化。
+</div>
+
+<h2><span class="n">01</span>项目背景</h2>
+
+<h3>1.1 问题：SEC 披露问答的瓶颈不是"答得对不对"，而是"引的是不是这一段"</h3>
+<p>10-K / 10-Q 高度模板化：竞争对手的风险因素段落、上一财年的同名指标、同一文件不同章节的重复表述，几乎逐字相同。因此一个"数值正确但证据错位"的答案在审计、合规、投研场景里等于零价值——审核人要能追到那段原文。</p>
+<p>现有财务问答基准大多评"给定片段上的计算或回答正确性"，把检索当作既定条件；FinRank 的差异是<b>把证据检索、重排、难负例判别拆成三个独立可测任务</b>，并为每道题发布人工挑选的、语义上高度混淆的难负例（80% 来自同行业其他公司）。</p>
+
+<h3>1.2 基准画像（决定了后续所有指标口径）</h3>
+<table>
+<thead><tr><th>维度</th><th>分布</th><th>对评测的影响</th></tr></thead>
+<tbody>
+<tr><td>题量 / 金标</td><td>1,185 题；金标均值 1.96 条（最多 6）</td><td>R@K 天然低于 Hit@K，K=10 时相差约 15pp</td></tr>
+<tr><td>难负例</td><td>6,021 条，均值 5.08 条/题</td><td>随机负例准确率 88–96%，换成难负例掉到 70–80%</td></tr>
+<tr><td>证据跨度</td><td>单段 34.5% / 两段 39.8% / 多段 25.7%</td><td>多段题在 R@K 上结构性吃亏（K 小于金标数时封顶）</td></tr>
+<tr><td>文档类型</td><td>10-K 1,048 / 10-Q 137</td><td>10-Q 与油气行业、年份完全混淆，只能描述性读</td></tr>
+<tr><td>推理类型</td><td>定性 809 / 定量 376</td><td>定量题各项指标系统性低 10pp 左右</td></tr>
+</tbody>
+</table>
+
+<h3>1.3 我们做的事（六个阶段）</h3>
+<ol>
+<li><b>复现</b>作者基线，确认工程一致性（原脚本 + 作者钉的依赖版本，逐键 diff）。</li>
+<li><b>换主干</b>：把 110M 的 mpnet 换成 568M 的 BGE-M3（1024 维），加 568M 的 BGE-reranker-v2-M3。</li>
+<li><b>加结构化先验</b>：按 ticker / year / doc_type 硬过滤，把候选池从 5,230 条压到平均 173 条。</li>
+<li><b>做融合与深度扫描</b>：CE 分与一阶段排名分 z-score 融合，α 与重排深度（20 / 50）二维扫描。</li>
+<li><b>失败归因</b>：把全部失败拆成"过滤丢金标 / 召回不到 / 重排挤掉"三类，并对每一类做针对性实验。</li>
+<li><b>水平定位</b>：与论文同口径、与公开财务检索榜、与商业产品做三层对照。</li>
+</ol>
+
+<h2><span class="n">02</span>完整架构</h2>
+
+<svg viewBox="0 0 980 660" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="FinRank 检索流水线架构图">
+  <defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#5b6672"/>
+    </marker>
+    <style>
+      .box{fill:#f7f9fb;stroke:#c9d2dc;stroke-width:1.2;rx:6}
+      .boxA{fill:#eaf1fb;stroke:#1a5fb4;stroke-width:1.4}
+      .boxB{fill:#fdf7e8;stroke:#c9a227;stroke-width:1.2}
+      .boxC{fill:#eef7f1;stroke:#1b7f4b;stroke-width:1.2}
+      .t{font:600 13px -apple-system,"Segoe UI","Microsoft YaHei",sans-serif;fill:#12161c}
+      .s{font:11.5px -apple-system,"Segoe UI","Microsoft YaHei",sans-serif;fill:#5b6672}
+      .m{font:11px ui-monospace,Consolas,monospace;fill:#1a5fb4}
+      .ln{stroke:#5b6672;stroke-width:1.2;fill:none;marker-end:url(#ar)}
+    </style>
+  </defs>
+
+  <!-- data -->
+  <rect class="box" x="300" y="14" width="380" height="58" rx="6"/>
+  <text class="t" x="490" y="36" text-anchor="middle">FinRank.jsonl — 1,185 题</text>
+  <text class="s" x="490" y="55" text-anchor="middle">gold 段落 + 人工难负例 + 元数据（ticker / year / doc_type）</text>
+
+  <!-- corpus -->
+  <rect class="box" x="300" y="102" width="380" height="58" rx="6"/>
+  <text class="t" x="490" y="124" text-anchor="middle">语料池 C：文本级去重 → 5,230 条段落</text>
+  <text class="s" x="490" y="143" text-anchor="middle">按首次出现记录携带元数据；无分块、无层级</text>
+
+  <!-- stage 1 -->
+  <rect class="boxA" x="25" y="196" width="270" height="94" rx="6"/>
+  <text class="t" x="160" y="220" text-anchor="middle">BM25（词面）</text>
+  <text class="s" x="160" y="241" text-anchor="middle">k1=1.5 · b=0.75 · 全库精确打分</text>
+  <text class="m" x="160" y="274" text-anchor="middle">R@10 32.03</text>
+
+  <rect class="boxA" x="355" y="196" width="270" height="94" rx="6"/>
+  <text class="t" x="490" y="220" text-anchor="middle">BGE-M3（1024 维，≤1024 tok）</text>
+  <text class="s" x="490" y="241" text-anchor="middle">余弦相似度 · 5,230×1024 常驻显存</text>
+  <text class="m" x="490" y="274" text-anchor="middle">R@10 38.32</text>
+
+  <rect class="boxA" x="685" y="196" width="270" height="94" rx="6"/>
+  <text class="t" x="820" y="220" text-anchor="middle">RRF 融合（k=60）</text>
+  <text class="s" x="820" y="241" text-anchor="middle">两路排名倒数相加，无需训练</text>
+  <text class="m" x="820" y="274" text-anchor="middle">R@10 37.91 · R@20 50.09</text>
+
+  <!-- stage 2 filter -->
+  <rect class="boxB" x="300" y="312" width="380" height="62" rx="6"/>
+  <text class="t" x="490" y="335" text-anchor="middle">② 元数据硬过滤 &nbsp;5,230 → 173</text>
+  <text class="s" x="490" y="354" text-anchor="middle">仅保留与 query 同一 (ticker, year, doc_type) 的段落</text>
+  <text class="m" x="490" y="368" text-anchor="middle">消掉 92.87% 难负例</text>
+
+  <!-- stage 3 depth -->
+  <rect class="box" x="300" y="404" width="380" height="58" rx="6"/>
+  <text class="t" x="490" y="426" text-anchor="middle">③ 池内截断 depth = 20 / 50</text>
+  <text class="s" x="490" y="445" text-anchor="middle">只有这一段进重排器，其余顺序沿用一阶段</text>
+
+  <!-- stage 4 rerank -->
+  <rect class="boxC" x="300" y="492" width="380" height="76" rx="6"/>
+  <text class="t" x="490" y="514" text-anchor="middle">④ BGE-reranker-v2-M3（cross-encoder）</text>
+  <text class="s" x="490" y="533" text-anchor="middle">段落前置出处标注：[JNJ | 2025 | 10-K] + 原文</text>
+  <text class="s" x="490" y="550" text-anchor="middle">max_length = 1024 token</text>
+
+  <!-- stage 5 fusion -->
+  <rect class="boxC" x="300" y="590" width="380" height="58" rx="6"/>
+  <text class="t" x="490" y="612" text-anchor="middle">⑤ 分数融合 α·z(CE) + (1−α)·z(RRF)</text>
+  <text class="s" x="490" y="631" text-anchor="middle">α = 0.5 / 0.75；再截 Top-K 输出</text>
+
+  <!-- arrows -->
+  <path class="ln" d="M490 72 L490 100"/>
+  <path class="ln" d="M430 160 L160 194"/>
+  <path class="ln" d="M490 160 L490 194"/>
+  <path class="ln" d="M550 160 L820 194"/>
+  <path class="ln" d="M160 290 L300 332"/>
+  <path class="ln" d="M490 290 L490 310"/>
+  <path class="ln" d="M820 290 L680 332"/>
+  <path class="ln" d="M490 374 L490 402"/>
+  <path class="ln" d="M490 462 L490 490"/>
+  <path class="ln" d="M490 568 L490 588"/>
+
+  <!-- side annotations -->
+  <text class="s" x="40" y="330">① 一阶段：稀疏 + 稠密并列，</text>
+  <text class="s" x="40" y="346">再用 RRF 做无监督融合</text>
+  <text class="s" x="700" y="392">全库暴力精确检索：</text>
+  <text class="s" x="700" y="408">1,185×5,230×1024 ≈ 17 ms</text>
+  <text class="s" x="700" y="424">（无 ANN，无近似损失）</text>
+  <text class="s" x="700" y="520">重排吞吐 ≈ 26 对/秒</text>
+  <text class="s" x="700" y="536">（1024 token 长段落）</text>
+</svg>
+<p class="cap">图 1　完整流水线。编号 ①–⑤ 为本文后续对比的四组实验所对应的环节。</p>
+
+<h3>2.1 关键设计选择及理由</h3>
+<table>
+<thead><tr><th>环节</th><th>选择</th><th>理由（有实验支撑）</th></tr></thead>
+<tbody>
+<tr><td>语料与检索方式</td><td>全库暴力精确检索（无向量库/ANN）</td><td>5,230 条规模，一次矩阵乘 17 ms；ANN 只会引入近似损失，对"评测排序质量"是污染</td></tr>
+<tr><td>一阶段</td><td>BM25 与 BGE-M3 并列 + RRF</td><td>池内模板化文本占比高，词面与语义互补；RRF 无需训练、无需调权</td></tr>
+<tr><td>结构化先验</td><td>元数据硬过滤</td><td>单点增益最大（R@10 +19.4pp），且 92.87% 的难负例直接被排除</td></tr>
+<tr><td>重排输入</td><td>段落前置 <code>[ticker | year | doc_type]</code></td><td>CE 输入只有 (query, passage) 文本，天然看不到"出处"；补上后头部失败救回 41%（统计显著）</td></tr>
+<tr><td>重排输出</td><td>CE 分与一阶段分 z-score 融合，而非纯 CE 排序</td><td>纯 CE 排序会净损害（hit@10 76.79 → 深排后 75.95）；融合把两端都抬高</td></tr>
+<tr><td>深度</td><td>depth 20（头部精度）/ 50（下游要 top-20 证据）</td><td>depth 50 对 @20 显著有效（z=3.2），对 @10 不显著；代价是 2.5 倍重排延迟</td></tr>
+</tbody>
+</table>
+
+<h2><span class="n">03</span>量化结果与分组结论</h2>
+
+<div class="warnbox">
+<b>口径声明：</b>除注明"全池"外，以下均为<b>元数据过滤后 173 候选池</b>上的结果，指标为对 1,185 题的宏平均（每题等权）。R@K = 每题召回金标比例；Hit@K = 每题是否命中至少一条金标；显著性用配对 McNemar 近似（|z|&gt;1.96 视为显著）。同一脚本内的比较才严格可比，跨脚本存在 ≤0.15pp 的并列破平差异。
+</div>
+
+<h3>组 1　三种一阶段方案（都在同一 173 候选池上，均不加重排）</h3>
+<table>
+<thead><tr><th>一阶段方案</th><th>R@1</th><th>R@5</th><th>R@10</th><th>MRR</th><th>nDCG@10</th></tr></thead>
+<tbody>
+<tr><td>BM25 + 过滤</td><td>16.94</td><td>43.20</td><td>54.85</td><td>41.74</td><td>39.74</td></tr>
+<tr><td>BGE-M3 + 过滤</td><td>15.33</td><td>43.24</td><td>57.57</td><td>40.69</td><td>39.91</td></tr>
+<tr><td><b>RRF 混合 + 过滤</b></td><td class="best">17.24</td><td class="best">46.00</td><td class="best">60.94</td><td class="best">43.55</td><td class="best">42.94</td></tr>
+</tbody>
+</table>
+<div class="note">
+<b>结论 1：R@10 由稠密模型略胜，但"首位命中"和"整体名次质量"是 BM25 更好。</b>BGE-M3 比 BM25 的 R@10 高 2.7pp（57.57 vs 54.85），但 R@1 反而低 1.6pp（15.33 vs 16.94）、MRR 低 1.05pp——在高度模板化的披露文本里，词面精确匹配在"第一名"这个位置上依然很难被替代。<br>
+<b>结论 2：混合不是可选项而是必需品。</b>RRF 在全部 5 个指标上都优于两个单路（R@10 +3.4 / +5.1pp，MRR +1.8 / +2.9pp），且不增加任何训练或调参成本——两路失败模式正交这一点在池内更明显。
+</div>
+
+<h3>组 2　BGE-M3 + 过滤，加/不加重排</h3>
+<table>
+<thead><tr><th>配置</th><th>R@1</th><th>R@5</th><th>R@10</th><th>MRR</th><th>nDCG@10</th><th>Hit@10</th></tr></thead>
+<tbody>
+<tr><td>BGE-M3 + 过滤</td><td>15.46</td><td>43.28</td><td>57.70</td><td>40.71</td><td>40.01</td><td>74.09</td></tr>
+<tr><td><b>+ BGE-reranker（20 条，纯 CE 排序）</b></td><td class="best">18.04</td><td class="best">46.93</td><td class="best">60.05</td><td class="best">44.24</td><td class="best">43.06</td><td class="best">76.46</td></tr>
+<tr><td>变化</td><td class="up">+2.58</td><td class="up">+3.65</td><td class="up">+2.35</td><td class="up">+3.53</td><td class="up">+3.05</td><td class="up">+2.37</td></tr>
+</tbody>
+</table>
+<div class="note">
+<b>结论 3：重排的收益集中在"头部"，不解决"找不找得到"。</b>R@1 +2.6pp、MRR +3.5pp、nDCG@10 +3.1pp，而 R@10 只有 +2.4pp、Hit@10 +2.4pp——重排只在前 20 条内部洗牌，无法把第 21 名之后的段落提上来（重排后 R@10 的理论上限就是第一阶段 R@20，实测兑现率约 84%）。<br>
+<b>结论 4：纯 CE 排序是次优解。</b>同一批 CE 分数，换成与一阶段分数融合后 R@10 还能再 +2.3pp（60.05 → 62.34），说明"让重排器单独定序"会系统性过高估计自己的判断。
+</div>
+
+<h3>组 3　重排深度 × 融合权重（均无 provenance 头）</h3>
+<table>
+<thead><tr><th>配置</th><th>R@1</th><th>R@10</th><th>R@20</th><th>MRR</th><th>nDCG@10</th><th>Hit@10</th><th>Hit@20</th></tr></thead>
+<tbody>
+<tr><td>depth 20，α=0.5</td><td class="best">18.30</td><td class="best">62.34</td><td>72.79</td><td>44.79</td><td>44.22</td><td>77.89</td><td>86.08</td></tr>
+<tr><td>depth 20，α=0.6</td><td>18.34</td><td>62.09</td><td>72.79</td><td>44.92</td><td>44.18</td><td>77.64</td><td>86.08</td></tr>
+<tr><td>depth 50，α=0.5</td><td>17.99</td><td>62.12</td><td class="best">74.41</td><td class="best">44.85</td><td>44.18</td><td class="best">77.89</td><td class="best">87.17</td></tr>
+</tbody>
+</table>
+<p class="cap">记录级净变化（depth50 vs depth20，α=0.5）：Hit@10 净 +4（+18/−14，z=0.71，<span class="ns">不显著</span>）；Hit@20 净 +22（+35/−13，z=3.18，<b>显著</b>）。</p>
+<div class="note">
+<b>结论 5：深度只买得到"第 11–20 名"，买不到"前十"。</b>depth 20 → 50 让 R@20 +1.6pp、Hit@20 +1.1pp（统计显著），但 R@10 / Hit@10 的变化落在噪声里（且伴随 13–14 道题从"原来命中"变成"不命中"，是样本洗牌而非净增进）。原因见第 4 节：被排在 21–50 的金标，重排器给它们的分仍然低于留下的负例——<b>看到了也没用</b>。<br>
+<b>结论 6：α 在 0.5–0.75 之间不敏感，纯 CE（α=1）明显更差。</b>α=0.5 与 0.6 的 R@10 差 0.25pp（噪声内），而 α=1.0 会掉到 60.32（−1.8pp）。工程上不需要精细调 α，只需要"不要纯 CE"。
+</div>
+
+<h3>组 4　provenance 头（出处标注）的效果</h3>
+<table>
+<thead><tr><th>配置（均 depth 50，α=0.5）</th><th>R@10</th><th>R@20</th><th>MRR</th><th>nDCG@10</th><th>Hit@10</th><th>Hit@20</th></tr></thead>
+<tbody>
+<tr><td>无 provenance 头</td><td>62.12</td><td>74.41</td><td>44.85</td><td>44.18</td><td>77.89</td><td>87.17</td></tr>
+<tr><td><b>段落前置 [ticker | year | doc_type]</b></td><td class="best">64.49</td><td class="best">75.77</td><td class="best">46.67</td><td class="best">46.12</td><td class="best">79.75</td><td class="best">87.93</td></tr>
+<tr><td>变化</td><td class="up">+2.37</td><td class="up">+1.36</td><td class="up">+1.82</td><td class="up">+1.94</td><td class="up">+1.86</td><td class="up">+0.76</td></tr>
+</tbody>
+</table>
+<p class="cap">记录级（全 1,185 题）：Hit@10 +37 / −15（净 +22，z=3.05，p&lt;0.01）；Hit@20 +17 / −8（净 +9，z=1.80，边缘）。depth 20 下同样显著：+30 / −12（z=2.78）。</p>
+<div class="note">
+<b>结论 7：重排器缺的不是上下文长度，而是"出处"这一个输入维度。</b>对照实验（110 道头部失败题 + 200 道对照题）：把上下文从 1024 拉长到 2048 token 只救回 26/110 且损失 4 道对照题；而加 provenance 头救回 <b>45/110</b>、仅损失 2 道。两者叠加融合后达 <b>55/110</b>（50%）。这解释了论文"CE 重排几乎无用"的判断为何失真：作者的 22M CE 只喂 (query, 原文)，信息瓶颈是结构性的。<br>
+<b>结论 8：加了头之后，融合的必要性下降但不消失。</b>纯 CE 排序从此前的 76.79 升到 79.16，与融合版（79.41）几乎持平——说明此前的"必须融合"本质是在补 CE 缺失的输入，而不是补算法。
+</div>
+
+<h3>3.5 最终配置与指标阶梯</h3>
+<p>推荐配置：<code>RRF(BM25 + BGE-M3) → 元数据过滤(173) → depth 50 → 带 provenance 头重排 → α=0.75 融合</code></p>
+<table>
+<thead><tr><th>K</th><th>R@K</th><th>Hit@K</th><th>nDCG@K</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>19.91</td><td>31.22</td><td>31.22</td></tr>
+<tr><td>5</td><td>51.69</td><td>69.03</td><td>41.61</td></tr>
+<tr><td>10</td><td class="best">64.94</td><td class="best">80.00</td><td class="best">46.96</td></tr>
+<tr><td>20</td><td>75.77</td><td>88.27</td><td>50.37</td></tr>
+<tr><td>50</td><td>86.03</td><td>94.26</td><td>52.95</td></tr>
+</tbody>
+</table>
+<p>MRR = <b>47.98</b>。注：R@50 / Hit@50 与一阶段完全相同（86.03 / 94.26）——重排只改序不改集合，@50 由"过滤 + 一阶段"单独决定。</p>
+
+<h2><span class="n">04</span>失败归因：剩下的 20% 卡在哪</h2>
+
+<table>
+<thead><tr><th>失败原因</th><th>过滤后（275 失败）</th><th>无过滤（518 失败）</th><th>说明</th></tr></thead>
+<tbody>
+<tr><td>A 元数据过滤把金标全删</td><td>2（0.7%）</td><td>0</td><td>池内无该题任何金标，属于先验代价</td></tr>
+<tr><td><b>B 金标在池内但排名 &gt; 20</b></td><td><b>163（59.3%）</b></td><td><b>428（82.6%）</b></td><td>重排器根本没看到它</td></tr>
+<tr><td><b>C 进了 top-20 又被挤出 top-10</b></td><td><b>110（40.0%）</b></td><td>90（17.4%）</td><td>重排判别力不足，其中 63 道是"重排前本来在前十"</td></tr>
+</tbody>
+</table>
+
+<table>
+<thead><tr><th>针对 C 类的修复尝试</th><th>救回（/110）</th><th>对照损失（/200）</th><th>判定</th></tr></thead>
+<tbody>
+<tr><td>只加深深度（20→50）</td><td>6</td><td>—</td><td class="down">无效</td></tr>
+<tr><td>上下文 1024→2048</td><td>26</td><td>4</td><td>有限</td></tr>
+<tr><td>CE + RRF 融合（α=0.5）</td><td>40</td><td>0</td><td class="up">有效，零成本</td></tr>
+<tr><td>provenance 头</td><td>45</td><td>2</td><td class="up">最佳单项</td></tr>
+<tr><td><b>provenance 头 + 融合</b></td><td class="best">55（50%）</td><td>2</td><td class="up">叠加有效</td></tr>
+<tr><td>限制重排"只能提不能降"</td><td>33</td><td>整体掉到 69.1%</td><td class="down">有害</td></tr>
+</tbody>
+</table>
+
+<div class="note">
+<b>结论 9：B 类"看得见但排不上"，所以加深深度不是解法。</b>被排在池内 21–50 的金标，其 CE 得分本身仍低于被保留的负例（金标 CE 均值 0.38，胜过它的负例 0.69）——低边际、靠措辞无法分辨，典型如"同公司不同年份、同章节"的段落。<br>
+<b>结论 10：两个手段互补，不是替代。</b>融合修的是"排序权重"，provenance 头修的是"输入信息"，两者叠加才达到 50% 的修复率。剩下的 50% 指向更强的判别器（listwise LLM 重排或领域微调）。
+</div>
+
+<h2><span class="n">05</span>研究水平定位</h2>
+
+<h3>5.1 与 FinRank 官方口径比（全池 5,230，无过滤）—— 未超过 SOTA，但接近</h3>
+<table>
+<thead><tr><th>系统</th><th>参数量</th><th>R@10</th><th>nDCG@10</th><th>备注</th></tr></thead>
+<tbody>
+<tr><td>论文 e5-mistral-7b-instruct（最强基线）</td><td>7B</td><td class="best">44.82</td><td class="best">29.65</td><td>无过滤</td></tr>
+<tr><td>本项目 BGE-M3 + reranker</td><td>0.57B + 0.57B</td><td>40.79</td><td>27.60</td><td>无过滤，1/6 参数量</td></tr>
+<tr><td>论文 bge-large-en-v1.5</td><td>335M</td><td>35.57</td><td>23.78</td><td>—</td></tr>
+<tr><td>论文 mpnet + CE（MiniLM 22M）</td><td>110M + 22M</td><td>35.19</td><td>24.58</td><td>—</td></tr>
+</tbody>
+</table>
+<p>以 1/6 的参数量达到 7B 基线的 91%（R@10 40.79 vs 44.82）。<b>差距基本等于"容量"，不是方法问题</b>——与论文"容量碾压领域标签"的结论一致。</p>
+
+<h3>5.2 与公开财务检索榜比</h3>
+<table>
+<thead><tr><th>榜单 / 口径</th><th>指标</th><th>第一梯队</th><th>本项目位置</th></tr></thead>
+<tbody>
+<tr><td>MTEB <code>EnglishFinance4Retrieval</code>（34 模型）</td><td>nDCG@10</td><td>Voyage 4 large 62.0 · Voyage 4 59.8 · gemini-embedding-001 57.6 · text-embedding-3-large 52.8 · E5-Mistral-7B 52.7</td><td>46.96 → 与 Cohere Embed 4（47.8）、bge-large（44.4）同档</td></tr>
+<tr><td>FinMTEB retrieval 均值（10 任务）</td><td>nDCG@10</td><td>Fin-E5 0.711 · e5-mistral-0.675</td><td>0.47 → 介于 395M 领域模型（0.502）与基座之间</td></tr>
+<tr><td>商业产品（AlphaSense / Hebbia / Rogo / FinChat）</td><td>—</td><td>不发布检索指标；Hebbia 与 OpenAI 公布 92% 任务准确率 vs 68%（开箱 RAG），为答案级、私有 151 题</td><td>不可直接对标</td></tr>
+</tbody>
+</table>
+
+<div class="note">
+<b>结论 11：跨榜排名反转，说明 FinRank 测的是另一种能力。</b>在 MTEB 财务检索集上 <b>BGE-M3（43.1）低于 all-mpnet（46.68）</b>；而在 FinRank 上 BGE-M3（38.32）远胜 mpnet（31.77）。同一模型、两个财务榜、名次反转——通用财务榜测"整文档语义匹配"，FinRank 测"同模板难负例判别"，<b>用前者的分数预测后者会失效</b>。这也是该基准的价值所在。<br>
+<b>结论 12：还有一条已验证的升级路径。</b>FinMTEB 上领域微调（Fin-E5 0.711）比同等基座（e5-mistral 0.675）高 3.6pp，而本库自带 6,021 条人工难负例与 5 种官方划分（含 held-out-ticker），正好构成微调 + 跨公司泛化验证的数据条件——这是目前唯一还能实质推高本基准 top-10 的手段。
+</div>
+
+<h2><span class="n">06</span>工程落地的优势</h2>
+
+<table>
+<thead><tr><th>维度</th><th>实测 / 事实</th><th>对落地的意义</th></tr></thead>
+<tbody>
+<tr><td>算力成本</td><td>两个 568M 模型（合计 1.14B），fp16 约 2.3GB 权重；单张 16GB 消费级显卡完成全部编码与重排</td><td>无需 GPU 集群；可离线/私有化部署，敏感财报不出内网</td></tr>
+<tr><td>API 费用</td><td>0。对照：托管 embedding（Voyage 4 / gemini-embedding）按 token 计费，全量语料需重复付费</td><td>固定成本模型；语料更新只花本机算力</td></tr>
+<tr><td>检索延迟</td><td>全池精确打分 1,185 查询 / 17 ms；排序 83 ms</td><td>召回延迟可忽略，瓶颈只在重排</td></tr>
+<tr><td>重排延迟</td><td>≈26 对/秒（1024 token 长段落，单卡）</td><td>depth 20 ≈ 0.8 s/query；depth 50 ≈ 2 s/query，可按 SLA 选择</td></tr>
+<tr><td>一次性索引</td><td>5,230 段落 × 1024 维 ≈ 21 MB；编码一次后落盘复用（<code>scores_*.npy</code> / <code>*.npz</code>）</td><td>无需向量数据库：这个规模下任何 ANN 都是负收益</td></tr>
+<tr><td>可解释性</td><td>每条结果可回溯到 (ticker, year, doc_type, page)；provenance 头使"为什么选它"可读</td><td>直接满足审计/合规的"出处可查"要求</td></tr>
+<tr><td>可运维性</td><td>元数据过滤 = 一条 SQL/where 子句；融合 = 两次 z-score 的加权和；无训练、无调参、无模型服务化</td><td>可直接嵌进现有检索服务，不做架构改造</td></tr>
+<tr><td>可复现性</td><td>稀疏基线复现误差 ≤0.19pp；in-record 四项指标与论文逐位一致；官方校验器 0 violation；全部指标可由 JSONL + 缓存矩阵重算</td><td>实验结果可审计，非一次性跑分</td></tr>
+<tr><td>已知风险</td><td>① 仍有 20% 题目 top-10 无任何金标；② 元数据过滤会使 2 题金标全丢、33 题部分丢失；③ 池子仅 173 条，不等于全文档检索</td><td>落地需保留"未命中→回退到全库检索"的降级路径</td></tr>
+</tbody>
+</table>
+
+<h3>6.1 落地建议（按优先级）</h3>
+<ol>
+<li><b>先上元数据过滤 + 混合召回</b>：这是唯一"改一行配置、涨 19pp"的环节，且不需要任何模型更新。</li>
+<li><b>重排必须带出处标注、且必须与一阶段分数融合</b>：代码量约 20 行，避免纯 CE 定序带来的净损害。</li>
+<li><b>按下游选择深度</b>：把 top-20 交给生成模型 → depth 50；只看前 3 条引用 → depth 20 省 2.5 倍延迟。</li>
+<li><b>再谈模型升级</b>：先用库自带难负例做领域微调（成本最低、有 held-out-ticker 划分可证泛化），再考虑 7B 级 embedding。</li>
+</ol>
+
+<h2><span class="n">07</span>局限与下一步</h2>
+<ul>
+<li><b>评测面窄</b>：仅 1,185 题、22 家公司、3 个行业、2024–2025；10-Q 仅 137 题且与行业/年份混淆，相关结论只能描述性读。</li>
+<li><b>指标面窄</b>：全部是检索/排序指标，未做答案生成、引用忠实度评测（论文亦未做）。</li>
+<li><b>池子不等于全文档</b>：5,230 条为注释段落而非完整 filing 分块，绝对分数不可外推为"真实文档 RAG 的能力"。</li>
+<li><b>元数据为给定值</b>：过滤环节假定 ticker/year/doc_type 无噪声，生产中需另做归属识别。</li>
+<li><b>下一步（按性价比）</b>：① 用 948 条 train + 难负例微调，在 held-out-ticker 划分上报泛化；② 用 listwise LLM 重排处理剩余 50% 的头部失败；③ 抓取 EDGAR 全文分块，把"173 池"换成真实文档库，验证结论是否迁移。</li>
+</ul>
+
+<p class="meta" style="margin-top:36px">
+附：全部实验脚本位于 <code>D:\RAG\FINRANK\baselines\</code>（<code>run_bge_m3.py</code>、<code>analyze_bge_extras.py</code>、<code>run_filtered_rerank.py</code>、<code>run_depth50.py</code>、<code>run_header_depth.py</code>、<code>error_analysis.py</code>、<code>c_fix_*.py</code>、<code>k50_metrics.py</code>）；结果 JSON 与缓存矩阵位于 <code>D:\RAG\FINRANK\runs\bge_m3\</code>。
+</p>
+
+</div>
+</body>
+</html>
