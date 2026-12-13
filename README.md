@@ -69,7 +69,7 @@ python baselines/analyze_bge_extras.py --data FinRank.jsonl
 python baselines/run_filtered_rerank.py --data FinRank.jsonl
 ```
 
-数据校验：`baselines/validate_release.py`（若存在）应输出 `validated 1185 records: 0 violation(s)`。
+数据校验：`python baselines/validate_release.py` 应输出 `validated 1185 records: 0 violation(s)`。
 
 ## 5. 工程结论
 
