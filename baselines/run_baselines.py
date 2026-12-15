@@ -17,7 +17,7 @@ FinRank.jsonl alone:
 Usage:
   python run_baselines.py --data FinRank.jsonl --out results/ [--skip-neural]
 
-Outputs results/results.json and results/ablations.json. Feed results.json to
+Outputs <out>/repro_sparse.json and <out>/ablations.json. Feed repro_sparse.json to
 make_macros.py to regenerate the paper's _results_macros.tex.
 """
 import argparse, json, re, collections
@@ -306,9 +306,9 @@ def main():
           "| HN eliminated:", round(results["metadata_filtered"]["hn_eliminated_pct"], 1), "%",
           "| gold loss any/all:", lose_any, "/", lose_all)
 
-    json.dump(results, (outdir / "results.json").open("w"), indent=1)
+    json.dump(results, (outdir / "repro_sparse.json").open("w"), indent=1)
     json.dump(sizes, (outdir / "ablations.json").open("w"), indent=1)
-    print("wrote", outdir / "results.json")
+    print("wrote", outdir / "repro_sparse.json")
 
 
 if __name__ == "__main__":

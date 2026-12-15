@@ -268,7 +268,7 @@ pip install -r requirements.txt
 python validate_release.py --data ../FinRank.jsonl     # expect: validated 1185 records: 0 violation(s)
 
 # 1) sparse baselines (this repo's run -> results/repro_sparse.json)
-python run_baselines.py --data ../FinRank.jsonl --out ../repro_sparse
+python run_baselines.py --data ../FinRank.jsonl --out ../repro_sparse --skip-neural
 
 # 2) BGE-M3 dense + bge-reranker-v2-m3  (writes ../runs/bge_m3/*)
 python run_bge_m3.py ../FinRank.jsonl ../runs/bge_m3
@@ -293,7 +293,7 @@ against the shipped `results/*.json`.
 
 | File | Produced by | Contents |
 |---|---|---|
-| `results/repro_sparse.json` | `run_baselines.py` (`--skip-neural`) | this repo's sparse run: TF-IDF/BM25 global + in-record + strata + rewrite + metadata oracle |
+| `results/repro_sparse.json` | `run_baselines.py --out ../repro_sparse --skip-neural` (writes `<out>/repro_sparse.json`) | this repo's sparse run: TF-IDF/BM25 global + in-record + strata + rewrite + metadata oracle |
 | `results/results_bge_m3.json` | `run_bge_m3.py` | bge-m3 @512/@1024, bge-reranker top-20, in-record, per-record in-record MRR |
 | `results/extras_hybrid_meta_strata.json` | `analyze_bge_extras.py` | hybrid RRF, metadata-filtered 4-way table, provenance strata |
 | `results/filtered_rerank.json` | `analyze_filtered_rerank.py` | filter-first, top-20 rerank for BGE and hybrid |
@@ -307,8 +307,8 @@ against the shipped `results/*.json`.
 | `results/c_fix_context_meta.json` | `c_fix_context_meta.py` | base vs max_length 2048 vs header (C recovered / controls kept) |
 | `results/c_fix_stacking.json` | `c_fix_stacking.py` | header + fusion stacking on the C + controls sample |
 | `results/k50_metrics.json` | `k50_metrics.py` | Recall@50 / Hit@50 for every pipeline |
-| `results/ablations.json` | release statistics | stratum counts (doc type, reasoning, difficulty, passage type) |
-| `results/paper_reference.json` | transcribed by `run_bge_m3.py` | the paper's reported numbers (reference only, not measured here) |
+| `results/ablations.json` | `run_baselines.py --out ../repro_sparse --skip-neural` (writes `<out>/ablations.json`) | stratum counts (doc type, reasoning, difficulty, passage type) |
+| `results/paper_reference.json` | transcribed from the paper; read by `run_bge_m3.py` for its side-by-side printout | the paper's reported numbers (reference only, not measured here) |
 | `results/upstream_release_results.json` | benchmark release | the FinRank release's own full results file (mpnet / mpnet+CE, strata, per-record arrays) — reference only |
 | `results/upstream_extra_retrievers.json` | benchmark release | the release's extra-retriever table (bge-large, e5-mistral) — reference only |
 

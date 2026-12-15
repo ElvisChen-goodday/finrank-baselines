@@ -3,7 +3,7 @@
 
 Ships FinRank.jsonl + run_baselines.py into a GPU container, runs everything
 there (dense encoding + cross-encoding on CUDA, sparse + metrics on CPU),
-and writes results.json / ablations.json back to baselines/results/.
+and writes repro_sparse.json / ablations.json back to baselines/results/.
 
 Run:  modal run modal_run.py
 """
@@ -27,7 +27,7 @@ def run(jsonl_bytes: bytes, harness_src: str) -> dict:
         capture_output=True, text=True,
     )
     out = {"log": proc.stdout[-8000:] + "\n--- stderr ---\n" + proc.stderr[-4000:], "rc": proc.returncode}
-    for name in ("results.json", "ablations.json"):
+    for name in ("repro_sparse.json", "ablations.json"):
         p = pathlib.Path("/tmp/results") / name
         if p.exists():
             out[name] = p.read_text()
@@ -48,6 +48,6 @@ def main():
     if out["rc"] != 0:
         raise SystemExit(f"remote harness failed rc={out['rc']}")
     (here / "results").mkdir(exist_ok=True)
-    for name in ("results.json", "ablations.json"):
+    for name in ("repro_sparse.json", "ablations.json"):
         (here / "results" / name).write_text(out[name])
         print("wrote", here / "results" / name)

@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
 """Regenerate the paper's _results_macros.tex from the released data and
-baselines/results/results.json.
+results/repro_sparse.json.
 
 Every macro in the file is recomputed here — data-derived counts directly from
 FinRank.jsonl (+ repair_log.json for the affected-record counts), model metrics
-from results.json produced by run_baselines.py.
+from repro_sparse.json produced by run_baselines.py.
 
 Usage:
-  python make_macros.py --data FinRank.jsonl --results results/results.json \
+  python make_macros.py --data FinRank.jsonl --results results/repro_sparse.json \
       --repair-log repair_log.json --out _results_macros.tex
 """
 import argparse, json, collections

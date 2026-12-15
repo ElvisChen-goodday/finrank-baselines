@@ -150,15 +150,14 @@ results["rerank_inrec_per_record"] = per_rec_ce
 json.dump(results, open(OUT / "results_bge_m3.json", "w"), indent=1)
 
 # ================= 3) summary vs paper =================
-# Paper reference: numbers transcribed from the FinRank paper's Tables 4-5 (arXiv:2608.07400).
-# These are NOT measured here; this block only writes the reference file results/paper_reference.json.
-paper = {"tfidf": {"recall@10": 32.82, "mrr": 23.88, "ndcg@10": 21.93, "inrec_mrr": 80.35, "inrec_ndcg@5": 77.95, "hn_acc": 77.76, "rand_acc": 91.93},
-         "bm25": {"recall@10": 32.10, "mrr": 23.78, "ndcg@10": 21.77, "inrec_mrr": 78.17, "inrec_ndcg@5": 75.40, "hn_acc": 74.78, "rand_acc": 87.79},
-         "mpnet": {"recall@10": 31.77, "mrr": 22.24, "ndcg@10": 20.37, "inrec_mrr": 78.57, "inrec_ndcg@5": 74.74, "hn_acc": 74.45, "rand_acc": 93.74},
-         "mpnet+CE": {"recall@10": 35.19, "mrr": 26.92, "ndcg@10": 24.58, "inrec_mrr": 79.81, "inrec_ndcg@5": 76.58, "hn_acc": 76.12, "rand_acc": 92.03},
-         "bge_large": {"recall@10": 35.57, "mrr": 25.90, "ndcg@10": 23.78, "inrec_mrr": 79.07, "inrec_ndcg@5": 76.49, "hn_acc": 76.33, "rand_acc": 93.81},
-         "e5_mistral": {"recall@10": 44.82, "mrr": 30.95, "ndcg@10": 29.65, "inrec_mrr": 83.60, "inrec_ndcg@5": 80.54, "hn_acc": 80.19, "rand_acc": 96.20}}
-json.dump(paper, open(OUT / "paper_reference.json", "w"), indent=1)
+# Paper reference rows are read from the shipped reference file results/paper_reference.json
+# (transcribed from the FinRank paper's Tables 4-5, arXiv:2608.07400); they are NOT measured
+# here, and no reference number is typed in this script. Absent when run outside the repo layout.
+REPO_RESULTS = Path(__file__).resolve().parents[1] / "results"
+paper_file = REPO_RESULTS / "paper_reference.json"
+paper = json.load(paper_file.open()) if paper_file.exists() else {}
+if paper:
+    json.dump(paper, open(OUT / "paper_reference.json", "w"), indent=1)   # copy alongside the run artifacts
 
 rows = []
 for name, key in [("bge-m3@512", ("variants", "512", "retrieval")),
@@ -170,15 +169,15 @@ for name, key in [("bge-m3@512", ("variants", "512", "retrieval")),
     rows.append((name, d))
 print("\n==== RETRIEVAL ====")
 print(f"{'system':16s} {'R@1':>6s} {'R@5':>6s} {'R@10':>6s} {'R@20':>6s} {'MRR':>6s} {'nDCG@10':>8s} {'Hit@10':>7s}")
-for name, d in rows + [("paper:mpnet", {"recall@1": 6.54, "recall@5": 21.50, "recall@10": 31.77, "recall@20": 42.04, "mrr": 22.24, "ndcg@10": 20.37}),
-                       ("paper:mpnet+CE", {"recall@1": 9.61, "recall@5": 27.47, "recall@10": 35.19, "recall@20": 42.04, "mrr": 26.92, "ndcg@10": 24.58}),
-                       ("paper:e5-7B", {"recall@1": 10.06, "recall@5": 33.14, "recall@10": 44.82, "recall@20": 54.95, "mrr": 30.95, "ndcg@10": 29.65})]:
+for name, d in rows + [(f"paper:{k}", paper[k]) for k in ("mpnet", "mpnet+CE", "e5_mistral") if k in paper]:
     print(f"{name:16s} " + " ".join(f"{d.get(c, float('nan')):6.2f}" for c in ("recall@1", "recall@5", "recall@10", "recall@20", "mrr", "ndcg@10")) + f" {d.get('hit@10', float('nan')):7.2f}")
 print("\n==== IN-RECORD (L_r) ====")
 print(f"{'system':16s} {'MRR':>7s} {'nDCG@5':>7s} {'hn_acc':>7s} {'rand_acc':>8s}")
 for name, d in [("bge-m3", res_inrec), ("bge-m3+rerank", res_inrec_ce)]:
     print(f"{name:16s} " + " ".join(f"{d[c]:7.2f}" for c in ("inrec_mrr", "inrec_ndcg@5", "hn_acc", "rand_acc")))
 for name in ("mpnet", "mpnet+CE", "bge_large", "e5_mistral"):
+    if name not in paper:
+        continue
     d = paper[name]
     print(f"paper:{name:11s}"[:16] + " " + " ".join(f"{d[c]:7.2f}" for c in ("inrec_mrr", "inrec_ndcg@5", "hn_acc", "rand_acc")))
 print("\nwrote", OUT / "results_bge_m3.json")
