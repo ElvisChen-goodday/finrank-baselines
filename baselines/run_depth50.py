@@ -88,7 +88,7 @@ def block(rks):
 
 out = {"depth": DEPTH, "pool": float(np.mean([len(a) for a in allowed])), "sweeps": {}}
 print(f"\n{'depth/alpha':>14s} {'R@1':>6s} {'R@10':>6s} {'R@20':>6s} {'MRR':>6s} {'nDCG@10':>8s} {'Hit@10':>7s} {'Hit@20':>7s}")
-print(f"{'20 / none':>14s} " + " ".join(f"{v:6.2f}" for v in [17.24, 60.94, 72.79, 43.55, 42.94, 76.29, np.nan]))
+# (the depth-20 pure-first-stage row is printed by the sweep below, not typed here)
 for depth in (20, DEPTH):
     for alpha in (None, 0.25, 0.4, 0.5, 0.6, 0.75, 1.0):
         rks = [ranking(i, depth, alpha) for i in range(N)]

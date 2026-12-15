@@ -69,12 +69,22 @@ for name, r in rk.items():
     print(f"{name:24s} " + " ".join(f"{res[c]:6.2f}" for c in
           ("recall@1", "recall@5", "recall@10", "recall@20", "mrr", "ndcg@10")) + f" {res['hit@10']:7.2f}")
 
-# for reference: unfiltered numbers from the earlier runs
-ref = {"bm25_unfiltered": {"recall@10": 32.03, "mrr": 23.92},
-       "bge_unfiltered": {"recall@10": 38.32, "mrr": 26.40},
-       "hybrid_unfiltered": {"recall@10": 37.91, "mrr": 27.79},
-       "bge_unfiltered+rerank": {"recall@10": 40.79, "mrr": 29.11},
-       "bm25_filtered(paper 55.0)": {"recall@10": 54.85, "mrr": 41.74}}
-out["reference"] = ref
 json.dump(out, open(BGE / "filtered_rerank.json", "w"), indent=1)
 print("\nwrote", BGE / "filtered_rerank.json")
+
+# Reference rows for the comparison printout are read from the shipped result files
+# (results/*.json); nothing is typed in here. Absent when run outside the repo layout.
+REPO_RESULTS = Path(__file__).resolve().parents[1] / "results"
+ref = {}
+ext_file = REPO_RESULTS / "extras_hybrid_meta_strata.json"
+if ext_file.exists():
+    r = json.load(ext_file.open())["retrieval"]
+    ref = {"bm25_unfiltered": r["bm25"], "bge_unfiltered": r["bge"],
+           "hybrid_unfiltered": r["hybrid"], "bge_unfiltered+rerank": r["bge+rerank"]}
+sp_file = REPO_RESULTS / "repro_sparse.json"
+if sp_file.exists():
+    ref["bm25_metadata_filtered"] = json.load(sp_file.open())["metadata_filtered"]["bm25"]
+if ref:
+    print("\n==== reference (from results/*.json) ====")
+    for name, d in ref.items():
+        print(f"{name:26s} R@10 {d['recall@10']:6.2f}  MRR {d['mrr']:6.2f}")

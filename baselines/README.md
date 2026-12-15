@@ -12,7 +12,7 @@ python run_extra_retrievers.py   --data ../FinRank.jsonl --out results/
 python make_splits.py            --data ../FinRank.jsonl --out splits.json
 python make_crosstabs.py         --data ../FinRank.jsonl --out ../
 python make_macros.py            --data ../FinRank.jsonl \
-    --results results/results.json \
+    --results ../results/upstream_release_results.json \
     --repair-log ../repair_log.json --out _results_macros.tex
 ```
 
@@ -35,5 +35,5 @@ Conventions (fixed to match the published numbers): Recall@k is the
 per-record fraction of gold passages retrieved, macro-averaged; pairwise
 accuracy is per-record with ties counting for the gold; the corpus is the
 first-occurrence deduplication of all non-empty passage and hard-negative
-texts (5,270 entries); all encoders truncate at 512 tokens. On a single
+texts (5,230 entries); all encoders truncate at 512 tokens. On a single
 A10G GPU the full pipeline completes in under fifteen minutes.

@@ -150,6 +150,8 @@ results["rerank_inrec_per_record"] = per_rec_ce
 json.dump(results, open(OUT / "results_bge_m3.json", "w"), indent=1)
 
 # ================= 3) summary vs paper =================
+# Paper reference: numbers transcribed from the FinRank paper's Tables 4-5 (arXiv:2608.07400).
+# These are NOT measured here; this block only writes the reference file results/paper_reference.json.
 paper = {"tfidf": {"recall@10": 32.82, "mrr": 23.88, "ndcg@10": 21.93, "inrec_mrr": 80.35, "inrec_ndcg@5": 77.95, "hn_acc": 77.76, "rand_acc": 91.93},
          "bm25": {"recall@10": 32.10, "mrr": 23.78, "ndcg@10": 21.77, "inrec_mrr": 78.17, "inrec_ndcg@5": 75.40, "hn_acc": 74.78, "rand_acc": 87.79},
          "mpnet": {"recall@10": 31.77, "mrr": 22.24, "ndcg@10": 20.37, "inrec_mrr": 78.57, "inrec_ndcg@5": 74.74, "hn_acc": 74.45, "rand_acc": 93.74},
