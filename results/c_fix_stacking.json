@@ -1,0 +1,26 @@
+{
+ "base (raw, alpha=1)": {
+  "C": 0,
+  "ctrl": 200
+ },
+ "meta header (alpha=1)": {
+  "C": 45,
+  "ctrl": 198
+ },
+ "meta header + fusion .5": {
+  "C": 55,
+  "ctrl": 198
+ },
+ "meta header + fusion .7": {
+  "C": 50,
+  "ctrl": 199
+ },
+ "long 2048 (alpha=1)": {
+  "C": 26,
+  "ctrl": 196
+ },
+ "long 2048 + fusion .5": {
+  "C": 46,
+  "ctrl": 198
+ }
+}

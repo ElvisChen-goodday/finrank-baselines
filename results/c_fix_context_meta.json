@@ -1,0 +1,20 @@
+{
+ "base": {
+  "C_recovered": 0,
+  "C_total": 110,
+  "ctrl_kept": 200,
+  "ctrl_total": 200
+ },
+ "long": {
+  "C_recovered": 26,
+  "C_total": 110,
+  "ctrl_kept": 196,
+  "ctrl_total": 200
+ },
+ "meta": {
+  "C_recovered": 45,
+  "C_total": 110,
+  "ctrl_kept": 198,
+  "ctrl_total": 200
+ }
+}

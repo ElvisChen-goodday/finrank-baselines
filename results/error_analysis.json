@@ -1,0 +1,1927 @@
+[
+ {
+  "record": "JNJ_CompanyOverview_Medium_OnePassage_Qualitative_02",
+  "cause": "B",
+  "pool_rank": 53,
+  "final_rank": 53,
+  "pool_size": 218
+ },
+ {
+  "record": "JNJ_CompanyOverview_Hard_MultiPassage_Quantitative_03",
+  "cause": "B",
+  "pool_rank": 32,
+  "final_rank": 32,
+  "pool_size": 218
+ },
+ {
+  "record": "JNJ_CompanyOverview_Easy_TwoPassage_Quantitative_05",
+  "cause": "B",
+  "pool_rank": 95,
+  "final_rank": 95,
+  "pool_size": 218
+ },
+ {
+  "record": "JNJ_Financials_Medium_MultiPassage_Quantitative_06",
+  "cause": "B",
+  "pool_rank": 22,
+  "final_rank": 22,
+  "pool_size": 218
+ },
+ {
+  "record": "JNJ_CompanyOverview_Easy_OnePassage_Quantitative_07",
+  "cause": "B",
+  "pool_rank": 69,
+  "final_rank": 69,
+  "pool_size": 218
+ },
+ {
+  "record": "JNJ_CompanyOverview_Hard_MultiPassage_Quantitative_09",
+  "cause": "B",
+  "pool_rank": 66,
+  "final_rank": 66,
+  "pool_size": 218
+ },
+ {
+  "record": "JNJ_CompanyOverview_Medium_TwoPassage_Qualtitative_10",
+  "cause": "B",
+  "pool_rank": 87,
+  "final_rank": 87,
+  "pool_size": 218
+ },
+ {
+  "record": "JNJ_CompanyOverview_Easy_OnePassage_Qualitative_11",
+  "cause": "B",
+  "pool_rank": 47,
+  "final_rank": 47,
+  "pool_size": 218
+ },
+ {
+  "record": "LLY_CompanyOverview_Medium_MultiPassage_Quantitative_13",
+  "cause": "B",
+  "pool_rank": 23,
+  "final_rank": 23,
+  "pool_size": 195
+ },
+ {
+  "record": "LLY_ShareholderReturn_Medium_OnePassage_Quantitative_14",
+  "cause": "C",
+  "pool_rank": 2,
+  "final_rank": 11,
+  "pool_size": 195
+ },
+ {
+  "record": "LLY_ShareholderReturn_Hard_MultiPassage_Quantitative_15",
+  "cause": "C",
+  "pool_rank": 5,
+  "final_rank": 11,
+  "pool_size": 195
+ },
+ {
+  "record": "LLY_ShareholderReturn_Easy_OnePassage_Qualitative_18",
+  "cause": "B",
+  "pool_rank": 49,
+  "final_rank": 49,
+  "pool_size": 195
+ },
+ {
+  "record": "ABBV_ShareholderReturn_Easy_TwoPassage_Quantitative_25",
+  "cause": "C",
+  "pool_rank": 14,
+  "final_rank": 15,
+  "pool_size": 158
+ },
+ {
+  "record": "ABBV_ShareholderReturn_Easy_OnePassage_Quantitative_26",
+  "cause": "C",
+  "pool_rank": 11,
+  "final_rank": 11,
+  "pool_size": 158
+ },
+ {
+  "record": "LLY_ShareholderReturn_Easy_OnePassage_Qualitative_29",
+  "cause": "C",
+  "pool_rank": 2,
+  "final_rank": 17,
+  "pool_size": 195
+ },
+ {
+  "record": "JNJ_Accounting_Easy_OnePassage_Quantitative_37",
+  "cause": "B",
+  "pool_rank": 65,
+  "final_rank": 65,
+  "pool_size": 218
+ },
+ {
+  "record": "JNJ_Accounting_Medium_OnePassage_Qualitative_39",
+  "cause": "B",
+  "pool_rank": 68,
+  "final_rank": 68,
+  "pool_size": 218
+ },
+ {
+  "record": "JNJ_Governance_Easy_OnePassage_Qualitative_40",
+  "cause": "C",
+  "pool_rank": 16,
+  "final_rank": 19,
+  "pool_size": 218
+ },
+ {
+  "record": "JNJ_Accounting_Hard_TwoPassage_Qualitative_42",
+  "cause": "B",
+  "pool_rank": 30,
+  "final_rank": 30,
+  "pool_size": 218
+ },
+ {
+  "record": "JNJ_Accounting_Hard_TwoPassage_Quantitative_46",
+  "cause": "B",
+  "pool_rank": 26,
+  "final_rank": 26,
+  "pool_size": 218
+ },
+ {
+  "record": "JNJ_Accounting_Medium_OnePassage_Quantitative_49",
+  "cause": "B",
+  "pool_rank": 30,
+  "final_rank": 30,
+  "pool_size": 218
+ },
+ {
+  "record": "JNJ_Accounting_Easy_TwoPassage_Quantitative_50",
+  "cause": "B",
+  "pool_rank": 21,
+  "final_rank": 21,
+  "pool_size": 218
+ },
+ {
+  "record": "JNJ_Risk_Easy_TwoPassage_Qualitative_55",
+  "cause": "B",
+  "pool_rank": 50,
+  "final_rank": 50,
+  "pool_size": 218
+ },
+ {
+  "record": "JNJ_Risk_Medium_MultiPassage_Qualitative_59",
+  "cause": "C",
+  "pool_rank": 6,
+  "final_rank": 13,
+  "pool_size": 218
+ },
+ {
+  "record": "JNJ_Risk_Medium_MultiPassage_Qualitative_65",
+  "cause": "B",
+  "pool_rank": 31,
+  "final_rank": 31,
+  "pool_size": 218
+ },
+ {
+  "record": "JNJ_Risk_Easy_OnePassage_Qualitative_66",
+  "cause": "B",
+  "pool_rank": 30,
+  "final_rank": 30,
+  "pool_size": 218
+ },
+ {
+  "record": "JNJ_Governance_Easy_OnePassage_Qualitative_73",
+  "cause": "B",
+  "pool_rank": 47,
+  "final_rank": 47,
+  "pool_size": 218
+ },
+ {
+  "record": "LLY_CompanyOverview_Medium_MultiPassage_Qualitative_82",
+  "cause": "B",
+  "pool_rank": 30,
+  "final_rank": 30,
+  "pool_size": 195
+ },
+ {
+  "record": "LLY_CompanyOverview_Hard_MultiPassage_Quantitative_83",
+  "cause": "C",
+  "pool_rank": 19,
+  "final_rank": 16,
+  "pool_size": 195
+ },
+ {
+  "record": "LLY_CompanyOverview_Medium_MultiPassage_Qualitative_85",
+  "cause": "C",
+  "pool_rank": 9,
+  "final_rank": 13,
+  "pool_size": 195
+ },
+ {
+  "record": "JNJ_Financials_Easy_TwoPassage_Quantitative_91",
+  "cause": "B",
+  "pool_rank": 25,
+  "final_rank": 25,
+  "pool_size": 218
+ },
+ {
+  "record": "ABBV_Financials_Easy_TwoPassage_Qualitative_93",
+  "cause": "C",
+  "pool_rank": 5,
+  "final_rank": 11,
+  "pool_size": 158
+ },
+ {
+  "record": "LLY_Financials_Easy_OnePassage_Qualitative_96",
+  "cause": "B",
+  "pool_rank": 23,
+  "final_rank": 23,
+  "pool_size": 195
+ },
+ {
+  "record": "JNJ_Financials_Medium_OnePassage_Quantitative_103",
+  "cause": "B",
+  "pool_rank": 40,
+  "final_rank": 40,
+  "pool_size": 218
+ },
+ {
+  "record": "JNJ_Risk_Hard_OnePassage_Qualitative_108",
+  "cause": "B",
+  "pool_rank": 23,
+  "final_rank": 23,
+  "pool_size": 218
+ },
+ {
+  "record": "JNJ_Legal_Medium_OnePassage_Qualitative_113",
+  "cause": "C",
+  "pool_rank": 10,
+  "final_rank": 18,
+  "pool_size": 218
+ },
+ {
+  "record": "JNJ_Governance_Medium_TwoPassage_Qualitative_119",
+  "cause": "B",
+  "pool_rank": 25,
+  "final_rank": 25,
+  "pool_size": 218
+ },
+ {
+  "record": "JNJ_Governancen_Medium_TwoPassage_Qualititative_122",
+  "cause": "B",
+  "pool_rank": 26,
+  "final_rank": 26,
+  "pool_size": 218
+ },
+ {
+  "record": "JNJ_Legal_Easy_TwoPassage_Quantitative_126",
+  "cause": "C",
+  "pool_rank": 17,
+  "final_rank": 14,
+  "pool_size": 218
+ },
+ {
+  "record": "JNJ_CompanyOverview_Easy_MultiPassage_Quantitative_129",
+  "cause": "B",
+  "pool_rank": 22,
+  "final_rank": 22,
+  "pool_size": 218
+ },
+ {
+  "record": "LLY_CompanyOverview_Easy_TwoPassage_Quantitative_130",
+  "cause": "B",
+  "pool_rank": 23,
+  "final_rank": 23,
+  "pool_size": 195
+ },
+ {
+  "record": "JNJ_Foodnotes_Medium_OnePassage_Qualitative_136",
+  "cause": "B",
+  "pool_rank": 36,
+  "final_rank": 36,
+  "pool_size": 218
+ },
+ {
+  "record": "JNJ_Foodnotes_Medium_OnePassage_Qualitative_138",
+  "cause": "C",
+  "pool_rank": 13,
+  "final_rank": 13,
+  "pool_size": 218
+ },
+ {
+  "record": "JNJ_Risk_Medium_TwoPassage_Qualitative_139",
+  "cause": "B",
+  "pool_rank": 43,
+  "final_rank": 43,
+  "pool_size": 218
+ },
+ {
+  "record": "JNJ_Risk_Medium_TwoPassage_Qualitative_141",
+  "cause": "B",
+  "pool_rank": 31,
+  "final_rank": 31,
+  "pool_size": 218
+ },
+ {
+  "record": "JNJ_ShareholderReturn_Easy_OnePassage_Qualitative_144",
+  "cause": "B",
+  "pool_rank": 24,
+  "final_rank": 24,
+  "pool_size": 218
+ },
+ {
+  "record": "JNJ_Risk_Medium_TwoPassage_Quantitative_156",
+  "cause": "B",
+  "pool_rank": 28,
+  "final_rank": 28,
+  "pool_size": 218
+ },
+ {
+  "record": "ABBV_Risk_Hard_OnePassage_Quantitative_157",
+  "cause": "B",
+  "pool_rank": 100,
+  "final_rank": 100,
+  "pool_size": 158
+ },
+ {
+  "record": "ABBV_Legal_Easy_TwoPassage_Quantitative_166",
+  "cause": "C",
+  "pool_rank": 7,
+  "final_rank": 14,
+  "pool_size": 158
+ },
+ {
+  "record": "ABBV_Legal_Medium_TwoPassage_Quantitative_167",
+  "cause": "B",
+  "pool_rank": 38,
+  "final_rank": 38,
+  "pool_size": 158
+ },
+ {
+  "record": "ABBV_Legal_Hard_TwoPassage_Quantitative_168",
+  "cause": "B",
+  "pool_rank": 28,
+  "final_rank": 28,
+  "pool_size": 158
+ },
+ {
+  "record": "MRK_Legal_Easy_MultiPassage_Qualitative_176",
+  "cause": "C",
+  "pool_rank": 8,
+  "final_rank": 16,
+  "pool_size": 142
+ },
+ {
+  "record": "JNJ_Accounting_Medium_TwoPassage_Quantitative_179",
+  "cause": "B",
+  "pool_rank": 42,
+  "final_rank": 42,
+  "pool_size": 218
+ },
+ {
+  "record": "MRK_Governance_Medium_OnePassage_Qualitative_198",
+  "cause": "B",
+  "pool_rank": 24,
+  "final_rank": 24,
+  "pool_size": 142
+ },
+ {
+  "record": "LLY_Foodnotes_Hard_OnePassage_Qualitative_202",
+  "cause": "C",
+  "pool_rank": 3,
+  "final_rank": 14,
+  "pool_size": 195
+ },
+ {
+  "record": "LLY_Foodnotes_Easy_OnePassage_Qualitative_205",
+  "cause": "C",
+  "pool_rank": 2,
+  "final_rank": 18,
+  "pool_size": 195
+ },
+ {
+  "record": "LLY_Foodnotes_Hard_TwoPassage_Qualitative_206",
+  "cause": "C",
+  "pool_rank": 10,
+  "final_rank": 11,
+  "pool_size": 195
+ },
+ {
+  "record": "LLY_Foodnotes_Easy_TwoPassage_Quantitative_208",
+  "cause": "B",
+  "pool_rank": 33,
+  "final_rank": 33,
+  "pool_size": 195
+ },
+ {
+  "record": "LLY_Foodnotes_Hard_OnePassage_Qualitative_210",
+  "cause": "B",
+  "pool_rank": 34,
+  "final_rank": 34,
+  "pool_size": 195
+ },
+ {
+  "record": "LLY_Foodnotes_Medium_TwoPassage_Quantitative_211",
+  "cause": "B",
+  "pool_rank": 23,
+  "final_rank": 23,
+  "pool_size": 195
+ },
+ {
+  "record": "LLY_Foodnotes_Medium_TwoPassage_Qualitative_213",
+  "cause": "C",
+  "pool_rank": 2,
+  "final_rank": 18,
+  "pool_size": 195
+ },
+ {
+  "record": "LLY_Financials_Hard_OnePassage_Qualitative_220",
+  "cause": "B",
+  "pool_rank": 21,
+  "final_rank": 21,
+  "pool_size": 195
+ },
+ {
+  "record": "MRK_CompanyOverview_Easy_MultiPassage_Qualitative_236",
+  "cause": "C",
+  "pool_rank": 4,
+  "final_rank": 13,
+  "pool_size": 142
+ },
+ {
+  "record": "LLY_CompanyOverview_Medium_TwoPassage_Quantitative_249",
+  "cause": "C",
+  "pool_rank": 12,
+  "final_rank": 12,
+  "pool_size": 195
+ },
+ {
+  "record": "LLY_CompanyOverview_Hard_TwoPassage_Quantitative_250",
+  "cause": "B",
+  "pool_rank": 40,
+  "final_rank": 40,
+  "pool_size": 195
+ },
+ {
+  "record": "GM_Risk_Hard_OnePassage_Quantitative_25",
+  "cause": "C",
+  "pool_rank": 17,
+  "final_rank": 14,
+  "pool_size": 186
+ },
+ {
+  "record": "GM_Risk_Easy_MultiPassage_Quantitative_29",
+  "cause": "B",
+  "pool_rank": 61,
+  "final_rank": 61,
+  "pool_size": 186
+ },
+ {
+  "record": "GM_Risk_Medium_TwoPassage_Quantitative_33",
+  "cause": "B",
+  "pool_rank": 128,
+  "final_rank": 128,
+  "pool_size": 186
+ },
+ {
+  "record": "TSLA_Risk_Hard_TwoPassage_Quantitative_34",
+  "cause": "B",
+  "pool_rank": 91,
+  "final_rank": 91,
+  "pool_size": 124
+ },
+ {
+  "record": "TSLA_Risk_Medium_TwoPassage_Quantitative_35",
+  "cause": "C",
+  "pool_rank": 14,
+  "final_rank": 13,
+  "pool_size": 124
+ },
+ {
+  "record": "GM_Governance_Hard_OnePassage_Qualitative_80",
+  "cause": "B",
+  "pool_rank": 54,
+  "final_rank": 54,
+  "pool_size": 186
+ },
+ {
+  "record": "GM_Governance_Easy_MultiPassage_Qualitative_88",
+  "cause": "B",
+  "pool_rank": 108,
+  "final_rank": 108,
+  "pool_size": 186
+ },
+ {
+  "record": "GM_Company Overview_Medium_MultiPassage_Quantitative_98",
+  "cause": "C",
+  "pool_rank": 14,
+  "final_rank": 11,
+  "pool_size": 186
+ },
+ {
+  "record": "GM_Company Overview_Easy_OnePassage_Qualitative_110",
+  "cause": "B",
+  "pool_rank": 71,
+  "final_rank": 71,
+  "pool_size": 186
+ },
+ {
+  "record": "GM_Accounting_Medium_OnePassage_Quantitative_126",
+  "cause": "B",
+  "pool_rank": 45,
+  "final_rank": 45,
+  "pool_size": 186
+ },
+ {
+  "record": "GM_Accounting_Easy_OnePassage_Quantitative_127",
+  "cause": "B",
+  "pool_rank": 28,
+  "final_rank": 28,
+  "pool_size": 186
+ },
+ {
+  "record": "TSLA_Accounting_Medium_TwoPassage_Quantitative_129",
+  "cause": "C",
+  "pool_rank": 12,
+  "final_rank": 19,
+  "pool_size": 124
+ },
+ {
+  "record": "TSLA_Accounting_Medium_TwoPassage_Quantitative_132",
+  "cause": "B",
+  "pool_rank": 22,
+  "final_rank": 22,
+  "pool_size": 124
+ },
+ {
+  "record": "TSLA_Accounting_Medium_TwoPassage_Qualitative_140",
+  "cause": "B",
+  "pool_rank": 30,
+  "final_rank": 30,
+  "pool_size": 124
+ },
+ {
+  "record": "TSLA_Accounting_Easy_OnePassage_Qualitative_144",
+  "cause": "B",
+  "pool_rank": 21,
+  "final_rank": 21,
+  "pool_size": 124
+ },
+ {
+  "record": "TSLA_Accounting_Hard_TwoPassage_Qualitative_147",
+  "cause": "B",
+  "pool_rank": 38,
+  "final_rank": 38,
+  "pool_size": 124
+ },
+ {
+  "record": "TSLA_Accounting_Hard_TwoPassage_Qualitative_149",
+  "cause": "B",
+  "pool_rank": 40,
+  "final_rank": 40,
+  "pool_size": 124
+ },
+ {
+  "record": "TSLA_Accounting_Hard_TwoPassage_Qualitative_150",
+  "cause": "B",
+  "pool_rank": 35,
+  "final_rank": 35,
+  "pool_size": 124
+ },
+ {
+  "record": "TSLA_Accounting_Medium_OnePassage_Qualitative_154",
+  "cause": "C",
+  "pool_rank": 6,
+  "final_rank": 12,
+  "pool_size": 124
+ },
+ {
+  "record": "TSLA_Accounting_Hard_OnePassage_Qualitative_155",
+  "cause": "C",
+  "pool_rank": 11,
+  "final_rank": 15,
+  "pool_size": 124
+ },
+ {
+  "record": "TSLA_Accounting_Easy_OnePassage_Qualitative_158",
+  "cause": "B",
+  "pool_rank": 68,
+  "final_rank": 68,
+  "pool_size": 124
+ },
+ {
+  "record": "GM_Financials_Medium_TwoPassage_Quantitative_161",
+  "cause": "B",
+  "pool_rank": 56,
+  "final_rank": 56,
+  "pool_size": 186
+ },
+ {
+  "record": "GM_Financials_Hard_OnePassage_Quantitative_162",
+  "cause": "B",
+  "pool_rank": 36,
+  "final_rank": 36,
+  "pool_size": 186
+ },
+ {
+  "record": "GM_Financials_Hard_MultiPassage_Quantitative_166",
+  "cause": "B",
+  "pool_rank": 26,
+  "final_rank": 26,
+  "pool_size": 186
+ },
+ {
+  "record": "GM_Financials_Medium_TwoPassage_Quantitative_169",
+  "cause": "C",
+  "pool_rank": 6,
+  "final_rank": 14,
+  "pool_size": 186
+ },
+ {
+  "record": "GM_Financials_Hard_OnePassage_Qualitative_178",
+  "cause": "B",
+  "pool_rank": 21,
+  "final_rank": 21,
+  "pool_size": 186
+ },
+ {
+  "record": "GM_Financials_Hard_TwoPassage_Qualitative_181",
+  "cause": "B",
+  "pool_rank": 66,
+  "final_rank": 66,
+  "pool_size": 186
+ },
+ {
+  "record": "GM_Financials_Hard_TwoPassage_Qualitative_186",
+  "cause": "C",
+  "pool_rank": 1,
+  "final_rank": 16,
+  "pool_size": 186
+ },
+ {
+  "record": "GM_Financials_Easy_OnePassage_Qualitative_193",
+  "cause": "B",
+  "pool_rank": 32,
+  "final_rank": 32,
+  "pool_size": 186
+ },
+ {
+  "record": "F_ShareholderReturn_Medium_TwoPassage_Quantitative_195",
+  "cause": "C",
+  "pool_rank": 1,
+  "final_rank": 12,
+  "pool_size": 122
+ },
+ {
+  "record": "F_ShareholderReturn_Easy_TwoPassage_Quantitative_196",
+  "cause": "C",
+  "pool_rank": 7,
+  "final_rank": 17,
+  "pool_size": 122
+ },
+ {
+  "record": "GM_Footnotes_Medium_OnePassage_Quantitative_227",
+  "cause": "B",
+  "pool_rank": 36,
+  "final_rank": 36,
+  "pool_size": 186
+ },
+ {
+  "record": "GM_Footnotes_Easy_OnePassage_Quantitative_228",
+  "cause": "B",
+  "pool_rank": 29,
+  "final_rank": 29,
+  "pool_size": 186
+ },
+ {
+  "record": "GM_Footnotes_Medium_OnePassage_Quantitative_229",
+  "cause": "B",
+  "pool_rank": 28,
+  "final_rank": 28,
+  "pool_size": 186
+ },
+ {
+  "record": "GM_Footnotes_Hard_TwoPassage_Quantitative_230",
+  "cause": "B",
+  "pool_rank": 29,
+  "final_rank": 29,
+  "pool_size": 186
+ },
+ {
+  "record": "GM_Footnotes_Hard_MultiPassage_Quantitative_231",
+  "cause": "B",
+  "pool_rank": 25,
+  "final_rank": 25,
+  "pool_size": 186
+ },
+ {
+  "record": "GM_Footnotes_Hard_OnePassage_Quantitative_233",
+  "cause": "C",
+  "pool_rank": 1,
+  "final_rank": 20,
+  "pool_size": 186
+ },
+ {
+  "record": "GM_Footnotes_Hard_TwoPassage_Qualitative_236",
+  "cause": "B",
+  "pool_rank": 23,
+  "final_rank": 23,
+  "pool_size": 186
+ },
+ {
+  "record": "GM_Footnotes_Hard_TwoPassage_Qualitative_240",
+  "cause": "C",
+  "pool_rank": 9,
+  "final_rank": 19,
+  "pool_size": 186
+ },
+ {
+  "record": "XOM_Company Overview_Easy_Single-Passage_Quantitative_01",
+  "cause": "C",
+  "pool_rank": 19,
+  "final_rank": 19,
+  "pool_size": 31
+ },
+ {
+  "record": "XOM_Legal_Easy_Single-Passage_Qualitative_01",
+  "cause": "C",
+  "pool_rank": 2,
+  "final_rank": 13,
+  "pool_size": 31
+ },
+ {
+  "record": "XOM_Risk_Medium_TwoPassage_Qualitative_01",
+  "cause": "C",
+  "pool_rank": 8,
+  "final_rank": 14,
+  "pool_size": 31
+ },
+ {
+  "record": "CVX_ShareholderReturn_Medium_Multi-Passage_Qualitative_01",
+  "cause": "C",
+  "pool_rank": 1,
+  "final_rank": 12,
+  "pool_size": 25
+ },
+ {
+  "record": "LNG_CompanyOverview_Medium_Two-Passage_Qualitative_02",
+  "cause": "C",
+  "pool_rank": 9,
+  "final_rank": 17,
+  "pool_size": 23
+ },
+ {
+  "record": "COP_ShareholderReturn_Easy_Single-Passage_Qualitative_01",
+  "cause": "C",
+  "pool_rank": 16,
+  "final_rank": 16,
+  "pool_size": 52
+ },
+ {
+  "record": "WMB_CompanyOverview_Easy_Single-Passage_Quantitative_01",
+  "cause": "B",
+  "pool_rank": 24,
+  "final_rank": 24,
+  "pool_size": 56
+ },
+ {
+  "record": "WMB_CompanyOverview_Medium_TwoPassage_Quantitative_02",
+  "cause": "C",
+  "pool_rank": 19,
+  "final_rank": 17,
+  "pool_size": 56
+ },
+ {
+  "record": "WMB_Financials_Easy_Single-Passage_Quantitative_01",
+  "cause": "B",
+  "pool_rank": 21,
+  "final_rank": 21,
+  "pool_size": 56
+ },
+ {
+  "record": "WMB_Financials_Medium_Two-Passage_Qualitative_02",
+  "cause": "C",
+  "pool_rank": 7,
+  "final_rank": 15,
+  "pool_size": 56
+ },
+ {
+  "record": "WMB_Accounting_Easy_Single-Passage_Quantitative_01",
+  "cause": "C",
+  "pool_rank": 18,
+  "final_rank": 11,
+  "pool_size": 56
+ },
+ {
+  "record": "WMB_Shareholder_Return_Hard_Two-Passage_Qualitative_02",
+  "cause": "B",
+  "pool_rank": 37,
+  "final_rank": 37,
+  "pool_size": 56
+ },
+ {
+  "record": "EPD_Legal_Easy_Single-Passage_Qualitative_01",
+  "cause": "C",
+  "pool_rank": 3,
+  "final_rank": 20,
+  "pool_size": 28
+ },
+ {
+  "record": "EOG_CompanyOverview_Easy_Single-Passage_Quantitative_01",
+  "cause": "B",
+  "pool_rank": 56,
+  "final_rank": 56,
+  "pool_size": 340
+ },
+ {
+  "record": "EOG_CompanyOverview_Medium_Two-Passage_Qualitative_01",
+  "cause": "B",
+  "pool_rank": 236,
+  "final_rank": 236,
+  "pool_size": 340
+ },
+ {
+  "record": "EOG_CompanyOverview_Medium_Two-Passage_Qualitative_02",
+  "cause": "B",
+  "pool_rank": 317,
+  "final_rank": 317,
+  "pool_size": 340
+ },
+ {
+  "record": "EOG_Financials_Easy_SinglePassage_Quantitative_01",
+  "cause": "B",
+  "pool_rank": 85,
+  "final_rank": 85,
+  "pool_size": 122
+ },
+ {
+  "record": "EOG_Financials_Medium_TwoPassage_Qualitative_01",
+  "cause": "C",
+  "pool_rank": 6,
+  "final_rank": 20,
+  "pool_size": 122
+ },
+ {
+  "record": "EOG_Financials_Hard_MultiPassage_Qualitative_01",
+  "cause": "C",
+  "pool_rank": 4,
+  "final_rank": 18,
+  "pool_size": 122
+ },
+ {
+  "record": "EOG_Footnotes_Medium_Two-Passage_Qualitative_02",
+  "cause": "C",
+  "pool_rank": 14,
+  "final_rank": 14,
+  "pool_size": 122
+ },
+ {
+  "record": "EOG_Governance_Medium_Two-Passage_Quantitative_01",
+  "cause": "B",
+  "pool_rank": 163,
+  "final_rank": 163,
+  "pool_size": 340
+ },
+ {
+  "record": "EOG_Accounting_Easy_Single-Passage_Quantitative_01",
+  "cause": "C",
+  "pool_rank": 1,
+  "final_rank": 17,
+  "pool_size": 340
+ },
+ {
+  "record": "EOG_Accounting_Medium_Two-Passage_Qualitative_02",
+  "cause": "C",
+  "pool_rank": 7,
+  "final_rank": 17,
+  "pool_size": 122
+ },
+ {
+  "record": "EOG_Legal_Easy_SinglePassage_Qualitative_01",
+  "cause": "C",
+  "pool_rank": 18,
+  "final_rank": 19,
+  "pool_size": 121
+ },
+ {
+  "record": "EOG_Legal_Medium_TwoPassage_Qualitative_01",
+  "cause": "B",
+  "pool_rank": 150,
+  "final_rank": 150,
+  "pool_size": 340
+ },
+ {
+  "record": "EOG_Legal_Medium_MultiPassage_Qualitative_01",
+  "cause": "C",
+  "pool_rank": 16,
+  "final_rank": 18,
+  "pool_size": 122
+ },
+ {
+  "record": "EOG_Risk_Medium_SinglePassage_Qualitative_03",
+  "cause": "C",
+  "pool_rank": 10,
+  "final_rank": 18,
+  "pool_size": 340
+ },
+ {
+  "record": "EOG_Risk_Medium_SinglePassage_Qualitative_04",
+  "cause": "B",
+  "pool_rank": 141,
+  "final_rank": 141,
+  "pool_size": 340
+ },
+ {
+  "record": "KMI_Financials_Medium_Two-Passage_Qualitative_03",
+  "cause": "C",
+  "pool_rank": 1,
+  "final_rank": 12,
+  "pool_size": 36
+ },
+ {
+  "record": "KMI_Footnotes_Medium_Multi-Passage_Qualitative_03",
+  "cause": "C",
+  "pool_rank": 18,
+  "final_rank": 17,
+  "pool_size": 36
+ },
+ {
+  "record": "KMI_Legal_Medium_TwoPassage_Qualitative_01",
+  "cause": "C",
+  "pool_rank": 8,
+  "final_rank": 20,
+  "pool_size": 25
+ },
+ {
+  "record": "KMI_Legal_Medium_TwoPassage_Qualitative_02",
+  "cause": "C",
+  "pool_rank": 4,
+  "final_rank": 20,
+  "pool_size": 25
+ },
+ {
+  "record": "KMI_ShareholderReturn_Hard_MultiPassage_Quantitative_01",
+  "cause": "C",
+  "pool_rank": 14,
+  "final_rank": 17,
+  "pool_size": 36
+ },
+ {
+  "record": "ET_Accounting_Easy_Single-Passage_Quantitative_01",
+  "cause": "C",
+  "pool_rank": 10,
+  "final_rank": 11,
+  "pool_size": 31
+ },
+ {
+  "record": "ET_Accounting_Medium_Two-Passage_Qualitative_01",
+  "cause": "C",
+  "pool_rank": 6,
+  "final_rank": 12,
+  "pool_size": 21
+ },
+ {
+  "record": "ET_Accounting_Medium_Single-Passage_Qualitative_02",
+  "cause": "C",
+  "pool_rank": 13,
+  "final_rank": 14,
+  "pool_size": 31
+ },
+ {
+  "record": "ET_Risk_Medium_Two-Passage_Qualitative_02",
+  "cause": "C",
+  "pool_rank": 11,
+  "final_rank": 12,
+  "pool_size": 31
+ },
+ {
+  "record": "ET_ShareholderReturn_Hard_Two-Passage_Quantitative_02",
+  "cause": "C",
+  "pool_rank": 14,
+  "final_rank": 12,
+  "pool_size": 19
+ },
+ {
+  "record": "ET_ShareholderReturn_Hard_Single-Passage_Qualitative_04",
+  "cause": "A",
+  "pool_rank": null,
+  "final_rank": null,
+  "pool_size": 19
+ },
+ {
+  "record": "MPC_CompanyOverview_Easy_Single-Passage_Quantitative_01",
+  "cause": "C",
+  "pool_rank": 7,
+  "final_rank": 12,
+  "pool_size": 52
+ },
+ {
+  "record": "MPC_CompanyOverview_Hard_Two-Passage_Quantitative_04",
+  "cause": "C",
+  "pool_rank": 5,
+  "final_rank": 16,
+  "pool_size": 52
+ },
+ {
+  "record": "MPC_Footnotes_Medium_Single-Passage_Qualitative_02",
+  "cause": "C",
+  "pool_rank": 18,
+  "final_rank": 15,
+  "pool_size": 34
+ },
+ {
+  "record": "MPC_Governance_Medium_Two-Passage_Quantitative_01",
+  "cause": "C",
+  "pool_rank": 15,
+  "final_rank": 13,
+  "pool_size": 52
+ },
+ {
+  "record": "MPC_Risk_Hard_Multi-Passage_Quantitative_01",
+  "cause": "C",
+  "pool_rank": 8,
+  "final_rank": 20,
+  "pool_size": 52
+ },
+ {
+  "record": "CTRA_Financials_Easy_SinglePassage_Quantitative_01",
+  "cause": "B",
+  "pool_rank": 40,
+  "final_rank": 40,
+  "pool_size": 101
+ },
+ {
+  "record": "CTRA_Governance_Easy_SinglePassage_Qualitative_01",
+  "cause": "C",
+  "pool_rank": 7,
+  "final_rank": 16,
+  "pool_size": 333
+ },
+ {
+  "record": "CTRA_Accounting_Easy_SinglePassage_Qualitative_01",
+  "cause": "C",
+  "pool_rank": 5,
+  "final_rank": 18,
+  "pool_size": 333
+ },
+ {
+  "record": "CTRA_Financials_Easy_TwoPassage_Qualitative_01",
+  "cause": "B",
+  "pool_rank": 51,
+  "final_rank": 51,
+  "pool_size": 333
+ },
+ {
+  "record": "CTRA_Footnotes_Easy_TwoPassage_Qualitative_01",
+  "cause": "C",
+  "pool_rank": 11,
+  "final_rank": 15,
+  "pool_size": 333
+ },
+ {
+  "record": "CTRA_ShareholderReturn_Easy_TwoPassage_Qualitative_01",
+  "cause": "B",
+  "pool_rank": 68,
+  "final_rank": 68,
+  "pool_size": 333
+ },
+ {
+  "record": "CTRA_CompanyOverview_Easy_MultiPassage_Qualitative_01",
+  "cause": "B",
+  "pool_rank": 33,
+  "final_rank": 33,
+  "pool_size": 101
+ },
+ {
+  "record": "CTRA_Financials_Easy_MultiPassage_Qualitative_01",
+  "cause": "C",
+  "pool_rank": 9,
+  "final_rank": 11,
+  "pool_size": 333
+ },
+ {
+  "record": "CTRA_Financials_Medium_SinglePassage_Qualitative_01",
+  "cause": "B",
+  "pool_rank": 326,
+  "final_rank": 326,
+  "pool_size": 333
+ },
+ {
+  "record": "CTRA_Footnotes_Medium_SinglePassage_Qualitative_01",
+  "cause": "B",
+  "pool_rank": 101,
+  "final_rank": 101,
+  "pool_size": 333
+ },
+ {
+  "record": "CTRA_Accounting_Medium_SinglePassage_Qualitative_01",
+  "cause": "B",
+  "pool_rank": 301,
+  "final_rank": 301,
+  "pool_size": 333
+ },
+ {
+  "record": "CTRA_ShareholderReturn_Medium_SinglePassage_Qualitative_01",
+  "cause": "B",
+  "pool_rank": 58,
+  "final_rank": 58,
+  "pool_size": 333
+ },
+ {
+  "record": "CTRA_Accounting_Medium_TwoPassage_Qualitative_01",
+  "cause": "C",
+  "pool_rank": 6,
+  "final_rank": 20,
+  "pool_size": 333
+ },
+ {
+  "record": "CTRA_ShareholderReturn_Medium_TwoPassage_Qualitative_01",
+  "cause": "B",
+  "pool_rank": 28,
+  "final_rank": 28,
+  "pool_size": 333
+ },
+ {
+  "record": "CTRA_Financials_Hard_TwoPassage_Qualitative_01",
+  "cause": "C",
+  "pool_rank": 4,
+  "final_rank": 13,
+  "pool_size": 333
+ },
+ {
+  "record": "CTRA_ShareholderReturn_Hard_TwoPassage_Qualitative_01",
+  "cause": "B",
+  "pool_rank": 31,
+  "final_rank": 31,
+  "pool_size": 333
+ },
+ {
+  "record": "CTRA_Financials_Hard_MultiPassage_Qualitative_01",
+  "cause": "B",
+  "pool_rank": 99,
+  "final_rank": 99,
+  "pool_size": 333
+ },
+ {
+  "record": "CTRA_Accounting_Hard_MultiPassage_Qualitative_01",
+  "cause": "C",
+  "pool_rank": 10,
+  "final_rank": 11,
+  "pool_size": 333
+ },
+ {
+  "record": "CTRA_Risk_Hard_MultiPassage_Qualitative_01",
+  "cause": "B",
+  "pool_rank": 50,
+  "final_rank": 50,
+  "pool_size": 333
+ },
+ {
+  "record": "CTRA_ShareholderReturn_Hard_MultiPassage_Qualitative_01",
+  "cause": "B",
+  "pool_rank": 55,
+  "final_rank": 55,
+  "pool_size": 333
+ },
+ {
+  "record": "CTRA_CompanyOverview_Easy_SinglePassage_Quantitative_01",
+  "cause": "C",
+  "pool_rank": 14,
+  "final_rank": 11,
+  "pool_size": 333
+ },
+ {
+  "record": "CTRA_Financials_Easy_SinglePassage_Quantitative_01",
+  "cause": "B",
+  "pool_rank": 24,
+  "final_rank": 24,
+  "pool_size": 333
+ },
+ {
+  "record": "CTRA_Legal_Easy_SinglePassage_Quantitative_01",
+  "cause": "B",
+  "pool_rank": 23,
+  "final_rank": 23,
+  "pool_size": 333
+ },
+ {
+  "record": "CTRA_Risk_Easy_SinglePassage_Quantitative_01",
+  "cause": "C",
+  "pool_rank": 20,
+  "final_rank": 11,
+  "pool_size": 333
+ },
+ {
+  "record": "CTRA_ShareholderReturn_Easy_SinglePassage_Quantitative_01",
+  "cause": "B",
+  "pool_rank": 21,
+  "final_rank": 21,
+  "pool_size": 333
+ },
+ {
+  "record": "CTRA_CompanyOverview_Easy_TwoPassage_Quantitative_01",
+  "cause": "B",
+  "pool_rank": 82,
+  "final_rank": 82,
+  "pool_size": 333
+ },
+ {
+  "record": "CTRA_Governance_Easy_MultiPassage_Quantitative_01",
+  "cause": "C",
+  "pool_rank": 13,
+  "final_rank": 12,
+  "pool_size": 333
+ },
+ {
+  "record": "CTRA_Accounting_Easy_MultiPassage_Quantitative_01",
+  "cause": "B",
+  "pool_rank": 75,
+  "final_rank": 75,
+  "pool_size": 333
+ },
+ {
+  "record": "CTRA_ShareholderReturn_Medium_TwoPassage_Quantitative_01",
+  "cause": "B",
+  "pool_rank": 79,
+  "final_rank": 79,
+  "pool_size": 333
+ },
+ {
+  "record": "DVN_Financials_Easy_SinglePassage_Quantitative_01",
+  "cause": "B",
+  "pool_rank": 51,
+  "final_rank": 51,
+  "pool_size": 73
+ },
+ {
+  "record": "DVN_Accounting_Easy_SinglePassage_Qualitative_01",
+  "cause": "C",
+  "pool_rank": 13,
+  "final_rank": 11,
+  "pool_size": 366
+ },
+ {
+  "record": "DVN_Risk_Easy_SinglePassage_Qualitative_01",
+  "cause": "B",
+  "pool_rank": 105,
+  "final_rank": 105,
+  "pool_size": 366
+ },
+ {
+  "record": "DVN_ShareholderReturn_Easy_SinglePassage_Qualitative_01",
+  "cause": "B",
+  "pool_rank": 28,
+  "final_rank": 28,
+  "pool_size": 366
+ },
+ {
+  "record": "DVN_Legal_Easy_TwoPassage_Qualitative_01",
+  "cause": "C",
+  "pool_rank": 16,
+  "final_rank": 12,
+  "pool_size": 366
+ },
+ {
+  "record": "DVN_ShareholderReturn_Easy_TwoPassage_Qualitative_01",
+  "cause": "C",
+  "pool_rank": 18,
+  "final_rank": 16,
+  "pool_size": 366
+ },
+ {
+  "record": "DVN_CompanyOverview_Medium_SinglePassage_Qualitative_01",
+  "cause": "B",
+  "pool_rank": 314,
+  "final_rank": 314,
+  "pool_size": 366
+ },
+ {
+  "record": "DVN_Legal_Medium_SinglePassage_Qualitative_01",
+  "cause": "A",
+  "pool_rank": null,
+  "final_rank": null,
+  "pool_size": 80
+ },
+ {
+  "record": "DVN_Risk_Medium_SinglePassage_Qualitative_01",
+  "cause": "B",
+  "pool_rank": 36,
+  "final_rank": 36,
+  "pool_size": 366
+ },
+ {
+  "record": "DVN_ShareholderReturn_Medium_SinglePassage_Qualitative_01",
+  "cause": "C",
+  "pool_rank": 20,
+  "final_rank": 20,
+  "pool_size": 366
+ },
+ {
+  "record": "DVN_CompanyOverview_Medium_TwoPassage_Qualitative_01",
+  "cause": "B",
+  "pool_rank": 44,
+  "final_rank": 44,
+  "pool_size": 366
+ },
+ {
+  "record": "DVN_Accounting_Medium_TwoPassage_Qualitative_01",
+  "cause": "C",
+  "pool_rank": 6,
+  "final_rank": 20,
+  "pool_size": 366
+ },
+ {
+  "record": "DVN_Legal_Medium_TwoPassage_Qualitative_01",
+  "cause": "C",
+  "pool_rank": 1,
+  "final_rank": 12,
+  "pool_size": 366
+ },
+ {
+  "record": "DVN_Risk_Medium_TwoPassage_Qualitative_01",
+  "cause": "B",
+  "pool_rank": 57,
+  "final_rank": 57,
+  "pool_size": 366
+ },
+ {
+  "record": "DVN_Financials_Medium_MultiPassage_Qualitative_01",
+  "cause": "B",
+  "pool_rank": 30,
+  "final_rank": 30,
+  "pool_size": 366
+ },
+ {
+  "record": "DVN_Footnotes_Medium_MultiPassage_Qualitative_01",
+  "cause": "C",
+  "pool_rank": 2,
+  "final_rank": 14,
+  "pool_size": 73
+ },
+ {
+  "record": "DVN_Governance_Medium_MultiPassage_Qualitative_01",
+  "cause": "C",
+  "pool_rank": 2,
+  "final_rank": 13,
+  "pool_size": 73
+ },
+ {
+  "record": "DVN_Risk_Medium_MultiPassage_Qualitative_01",
+  "cause": "B",
+  "pool_rank": 53,
+  "final_rank": 53,
+  "pool_size": 366
+ },
+ {
+  "record": "DVN_Accounting_Hard_SinglePassage_Qualitative_01",
+  "cause": "B",
+  "pool_rank": 65,
+  "final_rank": 65,
+  "pool_size": 73
+ },
+ {
+  "record": "DVN_ShareholderReturn_Hard_SinglePassage_Qualitative_01",
+  "cause": "C",
+  "pool_rank": 7,
+  "final_rank": 18,
+  "pool_size": 366
+ },
+ {
+  "record": "DVN_Governance_Hard_TwoPassage_Qualitative_01",
+  "cause": "C",
+  "pool_rank": 11,
+  "final_rank": 13,
+  "pool_size": 366
+ },
+ {
+  "record": "DVN_Accounting_Hard_TwoPassage_Qualitative_01",
+  "cause": "C",
+  "pool_rank": 1,
+  "final_rank": 12,
+  "pool_size": 366
+ },
+ {
+  "record": "DVN_Risk_Hard_TwoPassage_Qualitative_01",
+  "cause": "C",
+  "pool_rank": 12,
+  "final_rank": 19,
+  "pool_size": 73
+ },
+ {
+  "record": "DVN_ShareholderReturn_Hard_TwoPassage_Qualitative_01",
+  "cause": "C",
+  "pool_rank": 10,
+  "final_rank": 14,
+  "pool_size": 366
+ },
+ {
+  "record": "DVN_CompanyOverview_Medium_SinglePassage_Quantitative_01",
+  "cause": "C",
+  "pool_rank": 14,
+  "final_rank": 12,
+  "pool_size": 366
+ },
+ {
+  "record": "DVN_Financials_Medium_SinglePassage_Quantitative_01",
+  "cause": "B",
+  "pool_rank": 49,
+  "final_rank": 49,
+  "pool_size": 366
+ },
+ {
+  "record": "DVN_Footnotes_Medium_SinglePassage_Quantitative_01",
+  "cause": "B",
+  "pool_rank": 21,
+  "final_rank": 21,
+  "pool_size": 366
+ },
+ {
+  "record": "DVN_Financials_Medium_TwoPassage_Quantitative_01",
+  "cause": "C",
+  "pool_rank": 12,
+  "final_rank": 11,
+  "pool_size": 366
+ },
+ {
+  "record": "DVN_Footnotes_Medium_TwoPassage_Quantitative_01",
+  "cause": "C",
+  "pool_rank": 5,
+  "final_rank": 14,
+  "pool_size": 366
+ },
+ {
+  "record": "DVN_Governance_Medium_TwoPassage_Quantitative_01",
+  "cause": "B",
+  "pool_rank": 75,
+  "final_rank": 75,
+  "pool_size": 366
+ },
+ {
+  "record": "DVN_Accounting_Medium_TwoPassage_Quantitative_01",
+  "cause": "B",
+  "pool_rank": 95,
+  "final_rank": 95,
+  "pool_size": 366
+ },
+ {
+  "record": "DVN_ShareholderReturn_Medium_TwoPassage_Quantitative_01",
+  "cause": "C",
+  "pool_rank": 16,
+  "final_rank": 19,
+  "pool_size": 73
+ },
+ {
+  "record": "DVN_CompanyOverview_Medium_MultiPassage_Quantitative_01",
+  "cause": "C",
+  "pool_rank": 8,
+  "final_rank": 11,
+  "pool_size": 73
+ },
+ {
+  "record": "DVN_Financials_Medium_MultiPassage_Quantitative_01",
+  "cause": "B",
+  "pool_rank": 52,
+  "final_rank": 52,
+  "pool_size": 366
+ },
+ {
+  "record": "DVN_Footnotes_Medium_MultiPassage_Quantitative_01",
+  "cause": "B",
+  "pool_rank": 35,
+  "final_rank": 35,
+  "pool_size": 366
+ },
+ {
+  "record": "DVN_Footnotes_Hard_SinglePassage_Quantitative_01",
+  "cause": "B",
+  "pool_rank": 168,
+  "final_rank": 168,
+  "pool_size": 366
+ },
+ {
+  "record": "DVN_Governance_Hard_SinglePassage_Quantitative_01",
+  "cause": "B",
+  "pool_rank": 23,
+  "final_rank": 23,
+  "pool_size": 366
+ },
+ {
+  "record": "DVN_Accounting_Hard_SinglePassage_Quantitative_01",
+  "cause": "B",
+  "pool_rank": 228,
+  "final_rank": 228,
+  "pool_size": 366
+ },
+ {
+  "record": "DVN_ShareholderReturn_Hard_SinglePassage_Quantitative_01",
+  "cause": "B",
+  "pool_rank": 32,
+  "final_rank": 32,
+  "pool_size": 366
+ },
+ {
+  "record": "EOG_Risk_Easy_TwoPassage_Qualitative_01",
+  "cause": "C",
+  "pool_rank": 9,
+  "final_rank": 11,
+  "pool_size": 122
+ },
+ {
+  "record": "EOG_Legal_Easy_MultiPassage_Qualitative_01",
+  "cause": "B",
+  "pool_rank": 45,
+  "final_rank": 45,
+  "pool_size": 121
+ },
+ {
+  "record": "EOG_CompanyOverview_Medium_TwoPassage_Qualitative_01",
+  "cause": "B",
+  "pool_rank": 26,
+  "final_rank": 26,
+  "pool_size": 340
+ },
+ {
+  "record": "EOG_Financials_Medium_TwoPassage_Qualitative_01",
+  "cause": "C",
+  "pool_rank": 18,
+  "final_rank": 17,
+  "pool_size": 340
+ },
+ {
+  "record": "EOG_Footnotes_Medium_TwoPassage_Qualitative_01",
+  "cause": "C",
+  "pool_rank": 17,
+  "final_rank": 13,
+  "pool_size": 340
+ },
+ {
+  "record": "EOG_Accounting_Medium_TwoPassage_Qualitative_01",
+  "cause": "B",
+  "pool_rank": 21,
+  "final_rank": 21,
+  "pool_size": 340
+ },
+ {
+  "record": "EOG_Legal_Medium_TwoPassage_Qualitative_01",
+  "cause": "C",
+  "pool_rank": 2,
+  "final_rank": 16,
+  "pool_size": 122
+ },
+ {
+  "record": "EOG_Risk_Medium_TwoPassage_Qualitative_01",
+  "cause": "C",
+  "pool_rank": 12,
+  "final_rank": 14,
+  "pool_size": 340
+ },
+ {
+  "record": "EOG_CompanyOverview_Medium_MultiPassage_Qualitative_01",
+  "cause": "B",
+  "pool_rank": 46,
+  "final_rank": 46,
+  "pool_size": 122
+ },
+ {
+  "record": "EOG_Accounting_Medium_MultiPassage_Qualitative_01",
+  "cause": "C",
+  "pool_rank": 12,
+  "final_rank": 15,
+  "pool_size": 340
+ },
+ {
+  "record": "EOG_ShareholderReturn_Medium_MultiPassage_Qualitative_01",
+  "cause": "B",
+  "pool_rank": 24,
+  "final_rank": 24,
+  "pool_size": 340
+ },
+ {
+  "record": "EOG_CompanyOverview_Hard_SinglePassage_Qualitative_01",
+  "cause": "B",
+  "pool_rank": 316,
+  "final_rank": 316,
+  "pool_size": 340
+ },
+ {
+  "record": "EOG_Governance_Hard_SinglePassage_Qualitative_01",
+  "cause": "B",
+  "pool_rank": 80,
+  "final_rank": 80,
+  "pool_size": 340
+ },
+ {
+  "record": "EOG_Risk_Hard_SinglePassage_Qualitative_01",
+  "cause": "B",
+  "pool_rank": 262,
+  "final_rank": 262,
+  "pool_size": 340
+ },
+ {
+  "record": "EOG_ShareholderReturn_Hard_SinglePassage_Qualitative_01",
+  "cause": "B",
+  "pool_rank": 259,
+  "final_rank": 259,
+  "pool_size": 340
+ },
+ {
+  "record": "EOG_CompanyOverview_Hard_TwoPassage_Qualitative_01",
+  "cause": "B",
+  "pool_rank": 43,
+  "final_rank": 43,
+  "pool_size": 340
+ },
+ {
+  "record": "EOG_Financials_Hard_TwoPassage_Qualitative_01",
+  "cause": "B",
+  "pool_rank": 40,
+  "final_rank": 40,
+  "pool_size": 340
+ },
+ {
+  "record": "EOG_Footnotes_Hard_TwoPassage_Qualitative_01",
+  "cause": "C",
+  "pool_rank": 12,
+  "final_rank": 13,
+  "pool_size": 340
+ },
+ {
+  "record": "EOG_Accounting_Hard_TwoPassage_Qualitative_01",
+  "cause": "B",
+  "pool_rank": 110,
+  "final_rank": 110,
+  "pool_size": 340
+ },
+ {
+  "record": "EOG_Legal_Hard_TwoPassage_Qualitative_01",
+  "cause": "B",
+  "pool_rank": 78,
+  "final_rank": 78,
+  "pool_size": 340
+ },
+ {
+  "record": "EOG_Risk_Hard_TwoPassage_Qualitative_01",
+  "cause": "B",
+  "pool_rank": 25,
+  "final_rank": 25,
+  "pool_size": 340
+ },
+ {
+  "record": "EOG_ShareholderReturn_Hard_TwoPassage_Qualitative_01",
+  "cause": "B",
+  "pool_rank": 270,
+  "final_rank": 270,
+  "pool_size": 340
+ },
+ {
+  "record": "EOG_CompanyOverview_Hard_MultiPassage_Qualitative_01",
+  "cause": "B",
+  "pool_rank": 22,
+  "final_rank": 22,
+  "pool_size": 340
+ },
+ {
+  "record": "EOG_Financials_Hard_MultiPassage_Qualitative_01",
+  "cause": "B",
+  "pool_rank": 30,
+  "final_rank": 30,
+  "pool_size": 340
+ },
+ {
+  "record": "EOG_Footnotes_Hard_MultiPassage_Qualitative_01",
+  "cause": "B",
+  "pool_rank": 113,
+  "final_rank": 113,
+  "pool_size": 340
+ },
+ {
+  "record": "EOG_Governance_Hard_MultiPassage_Qualitative_01",
+  "cause": "B",
+  "pool_rank": 26,
+  "final_rank": 26,
+  "pool_size": 340
+ },
+ {
+  "record": "EOG_Accounting_Hard_MultiPassage_Qualitative_01",
+  "cause": "B",
+  "pool_rank": 180,
+  "final_rank": 180,
+  "pool_size": 340
+ },
+ {
+  "record": "EOG_Legal_Hard_MultiPassage_Qualitative_01",
+  "cause": "B",
+  "pool_rank": 218,
+  "final_rank": 218,
+  "pool_size": 340
+ },
+ {
+  "record": "EOG_ShareholderReturn_Hard_MultiPassage_Qualitative_01",
+  "cause": "B",
+  "pool_rank": 44,
+  "final_rank": 44,
+  "pool_size": 340
+ },
+ {
+  "record": "EOG_CompanyOverview_Easy_TwoPassage_Quantitative_01",
+  "cause": "B",
+  "pool_rank": 25,
+  "final_rank": 25,
+  "pool_size": 340
+ },
+ {
+  "record": "EOG_Governance_Easy_TwoPassage_Quantitative_01",
+  "cause": "B",
+  "pool_rank": 113,
+  "final_rank": 113,
+  "pool_size": 340
+ },
+ {
+  "record": "EOG_Legal_Easy_TwoPassage_Quantitative_01",
+  "cause": "B",
+  "pool_rank": 22,
+  "final_rank": 22,
+  "pool_size": 122
+ },
+ {
+  "record": "EOG_Risk_Easy_TwoPassage_Quantitative_01",
+  "cause": "B",
+  "pool_rank": 73,
+  "final_rank": 73,
+  "pool_size": 121
+ },
+ {
+  "record": "EOG_ShareholderReturn_Easy_TwoPassage_Quantitative_01",
+  "cause": "B",
+  "pool_rank": 29,
+  "final_rank": 29,
+  "pool_size": 122
+ },
+ {
+  "record": "EOG_CompanyOverview_Hard_TwoPassage_Quantitative_01",
+  "cause": "B",
+  "pool_rank": 30,
+  "final_rank": 30,
+  "pool_size": 340
+ },
+ {
+  "record": "EOG_Financials_Hard_TwoPassage_Quantitative_01",
+  "cause": "B",
+  "pool_rank": 261,
+  "final_rank": 261,
+  "pool_size": 340
+ },
+ {
+  "record": "EOG_Governance_Hard_TwoPassage_Quantitative_01",
+  "cause": "B",
+  "pool_rank": 28,
+  "final_rank": 28,
+  "pool_size": 340
+ },
+ {
+  "record": "EOG_Accounting_Hard_TwoPassage_Quantitative_01",
+  "cause": "B",
+  "pool_rank": 149,
+  "final_rank": 149,
+  "pool_size": 340
+ },
+ {
+  "record": "EOG_Legal_Hard_TwoPassage_Quantitative_01",
+  "cause": "B",
+  "pool_rank": 23,
+  "final_rank": 23,
+  "pool_size": 340
+ },
+ {
+  "record": "EOG_Risk_Hard_TwoPassage_Quantitative_01",
+  "cause": "C",
+  "pool_rank": 16,
+  "final_rank": 18,
+  "pool_size": 340
+ },
+ {
+  "record": "EOG_ShareholderReturn_Hard_TwoPassage_Quantitative_01",
+  "cause": "B",
+  "pool_rank": 69,
+  "final_rank": 69,
+  "pool_size": 340
+ },
+ {
+  "record": "EOG_Financials_Hard_MultiPassage_Quantitative_01",
+  "cause": "B",
+  "pool_rank": 136,
+  "final_rank": 136,
+  "pool_size": 340
+ },
+ {
+  "record": "EOG_Footnotes_Hard_MultiPassage_Quantitative_01",
+  "cause": "C",
+  "pool_rank": 18,
+  "final_rank": 11,
+  "pool_size": 340
+ },
+ {
+  "record": "EOG_Governance_Hard_MultiPassage_Quantitative_01",
+  "cause": "B",
+  "pool_rank": 92,
+  "final_rank": 92,
+  "pool_size": 340
+ },
+ {
+  "record": "EOG_Accounting_Hard_MultiPassage_Quantitative_01",
+  "cause": "C",
+  "pool_rank": 12,
+  "final_rank": 12,
+  "pool_size": 340
+ },
+ {
+  "record": "EOG_Legal_Hard_MultiPassage_Quantitative_01",
+  "cause": "B",
+  "pool_rank": 190,
+  "final_rank": 190,
+  "pool_size": 340
+ },
+ {
+  "record": "EOG_Risk_Hard_MultiPassage_Quantitative_01",
+  "cause": "C",
+  "pool_rank": 10,
+  "final_rank": 15,
+  "pool_size": 340
+ },
+ {
+  "record": "EOG_ShareholderReturn_Hard_MultiPassage_Quantitative_01",
+  "cause": "B",
+  "pool_rank": 69,
+  "final_rank": 69,
+  "pool_size": 340
+ },
+ {
+  "record": "JNJ_Financials_Hard_MultiPassage_Qualitative_04",
+  "cause": "C",
+  "pool_rank": 9,
+  "final_rank": 11,
+  "pool_size": 149
+ },
+ {
+  "record": "Q25",
+  "cause": "C",
+  "pool_rank": 5,
+  "final_rank": 11,
+  "pool_size": 164
+ },
+ {
+  "record": "PFE_Financials_Easy_SinglePassage_Qualitative_50",
+  "cause": "B",
+  "pool_rank": 44,
+  "final_rank": 44,
+  "pool_size": 151
+ },
+ {
+  "record": "LLY_Accounting_Medium_TwoPassage_Qualitative_102",
+  "cause": "C",
+  "pool_rank": 7,
+  "final_rank": 11,
+  "pool_size": 124
+ },
+ {
+  "record": "JNJ_Financials_Medium_TwoPassage_Qualitative_126",
+  "cause": "B",
+  "pool_rank": 40,
+  "final_rank": 40,
+  "pool_size": 149
+ },
+ {
+  "record": "ABBV_Financials_Medium_TwoPassage_Qualitative_143",
+  "cause": "B",
+  "pool_rank": 39,
+  "final_rank": 39,
+  "pool_size": 162
+ },
+ {
+  "record": "ABBV_CompanyOverview_Medium_SinglePassage_Qualitative_144",
+  "cause": "B",
+  "pool_rank": 78,
+  "final_rank": 78,
+  "pool_size": 162
+ },
+ {
+  "record": "PFE_Accounting_Medium_TwoPassage_Qualitative_153",
+  "cause": "C",
+  "pool_rank": 7,
+  "final_rank": 15,
+  "pool_size": 151
+ },
+ {
+  "record": "MRK_Footnotes_Medium_TwoPassage_Quantitative_178",
+  "cause": "B",
+  "pool_rank": 31,
+  "final_rank": 31,
+  "pool_size": 164
+ },
+ {
+  "record": "AMGN_Footnotes_Hard_MultiPassage_Qualitative_182",
+  "cause": "B",
+  "pool_rank": 28,
+  "final_rank": 28,
+  "pool_size": 132
+ },
+ {
+  "record": "AMGN_Footnotes_Hard_MultiPassage_Quantitative_184",
+  "cause": "C",
+  "pool_rank": 4,
+  "final_rank": 15,
+  "pool_size": 132
+ }
+]
