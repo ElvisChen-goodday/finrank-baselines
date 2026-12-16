@@ -29,7 +29,10 @@ Metrics, fixed once in `baselines/run_baselines.py` and imported by every later 
   MRR and nDCG@10 over the full ranked corpus.
 - **In-record reranking** — rank only within `L_r = gold ∪ hard_negatives`: MRR, nDCG@5 and
   pairwise accuracy `hn_acc` (fraction of gold/hard-negative pairs where gold ≥ negative;
-  ties count for gold). `rand_acc` repeats this against seed-42 random negatives.
+  ties count for gold). `rand_acc` repeats this against seed-42 random negatives. `L_r` is
+  the dataset's labelled candidate set (gold passages plus that record's hard negatives; no
+  retrieval step), so in-record is an oracle diagnostic of ranking quality — not a pipeline
+  recall metric, and not comparable to the global Recall numbers.
 - **Strata** — doc_type, reasoning_type, passage_type, difficulty.
 - **Metadata filter oracle** — restrict candidates to the query's own
   `(ticker, year, doc_type)`; gold passages outside the pool count as missed.
@@ -84,6 +87,10 @@ Query-rewrite ablation (819 questions), from `repro_sparse.json`:
 | TF-IDF | 32.41 | 41.29 |
 | BM25 | 29.87 | 38.80 |
 
+The rewrites are annotator-authored sub-question decompositions written with the gold evidence
+in view (non-empty for 819 of 1,185 records), so the `+ rewrites` column is an oracle upper
+bound on decomposition-assisted retrieval, not the effect of a deployable rewriter.
+
 Oracle metadata filter on BM25 (`repro_sparse.json` → `metadata_filtered`): R@10 54.85,
 MRR 41.74, mean candidates 172.95, hard negatives removed 92.87%, records losing any gold
 passage 33, losing all gold passages 2.
@@ -137,7 +144,17 @@ average; 92.87% of hard negatives are eliminated; golds outside the pool count a
 | BM25 | 54.85 | `extras_hybrid_meta_strata.json` → `metadata_filtered.bm25` |
 | BGE-M3 @1024 | 57.57 | `metadata_filtered.bge` |
 | **Hybrid RRF** | **60.94** | `metadata_filtered.hybrid` |
-| BGE-M3 + rerank | 55.19 | `metadata_filtered.bge+rerank` |
+| BGE-M3 + rerank † | 55.19 | `metadata_filtered.bge+rerank` |
+
+† Approximation, not filter-first reranking: its CE scores are the cached unfiltered BGE
+top-20 head from §3.2, with the metadata mask applied afterwards. The proper filter-first CE
+rerank is in §3.5 (`bge_filtered + bge-reranker`, 60.05).
+
+Tie-breaking note: the same filtered-BGE configuration reads 57.57 here
+(`metadata_filtered.bge`) and 57.70 in §3.5 (`results.bge_filtered`). Both files are correct:
+the first masks a full-length 5,230 ranking, the second sorts only the ~173 allowed ids, and
+the unstable `np.argsort` breaks exact float32 score ties differently at the two array
+lengths (one top-10 item swaps in 9 of 1,185 records, 0.13pp).
 
 **Conclusion.** Structured priors beat a stronger model by an order of magnitude: the filter
 adds +23.03pp over unfiltered hybrid (37.91 → 60.94), and +22.62pp over unfiltered BGE
@@ -258,6 +275,10 @@ curl -L -o FinRank.jsonl https://raw.githubusercontent.com/datanxt/FinRank/main/
 curl -L -o splits.json   https://raw.githubusercontent.com/datanxt/FinRank/main/splits.json
 ```
 
+The `FinRank.jsonl` used for every run here is 34,129,228 bytes and hashes to
+`sha256 e9295f680bd6085362486c90c170bce243be7f85ed18074d6ba21cb75141ac78` — byte-identical to
+`datanxt/FinRank` main.
+
 Scripts are written for a working directory of `baselines/`, with `FinRank.jsonl` one level up
 and score caches under `../repro_sparse/` and `../runs/bge_m3/`:
 
@@ -287,7 +308,7 @@ python c_fix_stacking.py
 ```
 
 `python verify_results.py` (repo root, stdlib only) checks every value quoted in this README
-against the shipped `results/*.json`.
+against the shipped `results/*.json`. CI runs it on every push (`.github/workflows/verify.yml`).
 
 ## 5. Shipped results files
 
@@ -320,7 +341,22 @@ against the shipped `results/*.json`.
 - Depth 20 → 50 under the best header setting: ~0.4pp only.
 - Query rewrite: sparse +8.88/+8.93pp; not a substitute for the metadata filter.
 
-## 7. Notes on provenance
+## 7. Limitations
+
+- **One dense vector per passage with hard truncation.** With the bge-m3 tokenizer the pooled
+  corpus has a median of 690 tokens (p90 1,541, max 8,139); 69.3% of passages exceed 512
+  tokens and 26.6% exceed 1,024, so both `max_seq_length` settings in §3.2 drop the tail of
+  many passages (tokens beyond the limit are not encoded into any vector — the corpus is
+  passage-level, not chunked). The cross-encoders truncate too (1,024 for
+  bge-reranker-v2-m3, 512 for the MiniLM in §3.1). These counts were measured on
+  `FinRank.jsonl` with the bge-m3 tokenizer and are not covered by `verify_results.py`.
+- **Tuning and evaluation use the same 1,185 questions.** α, depth, the provenance header and
+  the reranker choice were selected on this set; no held-out tuning split and no confidence
+  intervals or significance tests are reported.
+- **Oracle-conditioned pieces.** The in-record pool `L_r` comes from labels, and the metadata
+  filter assumes the filing identity `(ticker, year, doc_type)` of the query is known.
+
+## 8. Notes on provenance
 
 - Numbers measured by this repo come from `repro_sparse.json` and the `runs/bge_m3` result
   files listed above. The dense mpnet / mpnet+CE numbers in §3.1 come from the paper's
@@ -331,7 +367,7 @@ against the shipped `results/*.json`.
   `extra_retrievers.json`); they are kept for comparison only.
 - Removed: `results/hit_at_k.json` (no shipped script produces it).
 
-## 8. License
+## 9. License
 
 Code: MIT (see `LICENSE`). The FinRank dataset and paper text remain under their original
 authors' terms; no benchmark data is redistributed in this repository.
