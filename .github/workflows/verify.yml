@@ -12,5 +12,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Check every README number against results/*.json
+      - name: Verify README result tables and prose anchors against results/*.json
         run: python verify_results.py
+      - name: Mutation-test README bindings
+        run: python selftest_verify.py
