@@ -5,9 +5,16 @@ filings): **1,185 queries**, a pooled corpus of **5,230** unique passages (gold 
 hard negatives), and a measurement trail from sparse/dense baselines to metadata filtering,
 provenance-headed reranking and a reranker swap.
 
-Every number in this README is read from a file in `results/`, and the file is named in the
-same row. `python verify_results.py` re-checks all quoted values straight from those JSON
-files — no model, no GPU, no dataset needed.
+Headline and table results in this README are checked against `results/*.json` by
+`python verify_results.py`: row-level bindings cover the result tables, and section-scoped
+anchors cover the listed prose values. Non-result numbers such as token counts, hashes,
+years and formulas are outside that check — no model, no GPU, no dataset needed.
+
+**Headline numbers, read with their condition.** The best row of the main table (**70.33**
+R@10) is measured on an **oracle** candidate pool that assumes the query's filing identity
+`(ticker, year, doc_type)` is known (§1, §2 rows 10–16). The strongest **unfiltered** number
+in this repo is **40.79** R@10 (BGE-M3 + bge-reranker, §3.2). The two are not comparable and
+are never added together.
 
 ---
 
@@ -35,30 +42,41 @@ Metrics, fixed once in `baselines/run_baselines.py` and imported by every later 
   recall metric, and not comparable to the global Recall numbers.
 - **Strata** — doc_type, reasoning_type, passage_type, difficulty.
 - **Metadata filter oracle** — restrict candidates to the query's own
-  `(ticker, year, doc_type)`; gold passages outside the pool count as missed.
+  `(ticker, year, doc_type)`; gold passages outside the pool count as missed. Every
+  configuration in §2 that starts from this pool (rows 10–16, mean 173 candidates instead of
+  5,230) inherits the same oracle assumption and is an upper bound, not a deployable result.
 
 ---
 
 ## 2. Results at a glance
 
-| Method | R@10 | MRR | Source file |
-|---|---|---|---|
-| TF-IDF — paper | 32.82 | 23.88 | `paper_reference.json` |
-| TF-IDF — this repo's run | **33.01** | 23.87 | `repro_sparse.json` |
-| BM25 — paper | 32.10 | 23.78 | `paper_reference.json` |
-| BM25 — this repo's run | **32.03** | 23.92 | `repro_sparse.json` |
-| mpnet bi-encoder — paper | 31.77 | 22.24 | `paper_reference.json` |
-| mpnet + CE rerank top-20 — paper | 35.19 | 26.92 | `paper_reference.json` |
-| BGE-M3 @1024 (dense) | 38.32 | 26.40 | `results_bge_m3.json` |
-| + bge-reranker-v2-m3 (top-20) | 40.79 | 29.11 | `results_bge_m3.json` |
-| Hybrid RRF (BM25 + BGE-M3) | 37.91 | 27.79 | `extras_hybrid_meta_strata.json` |
-| **+ metadata filter (ticker / year / doc_type)** | **60.94** | 43.34 | `extras_hybrid_meta_strata.json` |
-| filter → top-20 → bge-reranker (hybrid) | 60.87 | 44.47 | `filtered_rerank.json` |
-| + score fusion α=0.5 | 62.34 | 44.79 | `fusion_sweep.json` |
-| + provenance header, depth 50, α=0.5 | 64.49 | 46.67 | `header_depth_results.json` |
-| + provenance header, depth 50, α=0.75 (best bge-reranker run) | 64.94 | 47.98 | `header_depth_results.json` |
-| swap reranker → Qwen3-Reranker-0.6B, depth 50, α=0.75 | **70.33** | 50.81 | `reranker_swap_qwen3.json` |
-| fixed pipeline v1 (Qwen3, α=1, no fusion) | 70.30 | 51.28 | `text_recall_pipeline.json` |
+> **Read the `oracle` column before quoting a row.** Rows 10–16 restrict the candidate pool to
+> the query's own filing identity `(ticker, year, doc_type)` — information a deployable system
+> would have to predict. They are upper bounds on a ~173-candidate pool, not deployable
+> results. The strongest **unfiltered** configuration in this table is row 8 (**40.79** R@10).
+
+| Method | R@10 | MRR | oracle | Source file |
+|---|---|---|---|---|
+| TF-IDF — paper | 32.82 | 23.88 | no | `paper_reference.json` |
+| TF-IDF — this repo's run | **33.01** | 23.87 | no | `repro_sparse.json` |
+| BM25 — paper | 32.10 | 23.78 | no | `paper_reference.json` |
+| BM25 — this repo's run | **32.03** | 23.92 | no | `repro_sparse.json` |
+| mpnet bi-encoder — paper | 31.77 | 22.24 | no | `paper_reference.json` |
+| mpnet + CE rerank top-20 — paper | 35.19 | 26.92 | no | `paper_reference.json` |
+| BGE-M3 @1024 (dense) | 38.32 | 26.40 | no | `results_bge_m3.json` |
+| + bge-reranker-v2-m3 (top-20) | 40.79 | 29.11 | no | `results_bge_m3.json` |
+| Hybrid RRF (BM25 + BGE-M3) | 37.91 | 27.79 | no | `extras_hybrid_meta_strata.json` |
+| **+ metadata filter (ticker / year / doc_type)** | **60.94** | 43.34 | **yes** | `extras_hybrid_meta_strata.json` |
+| filter → top-20 → bge-reranker (hybrid) | 60.87 | 44.47 | **yes** | `filtered_rerank.json` |
+| + score fusion α=0.5 | 62.34 | 44.79 | **yes** | `fusion_sweep.json` |
+| + provenance header, depth 50, α=0.5 | 64.49 | 46.67 | **yes** | `header_depth_results.json` |
+| + provenance header, depth 50, α=0.75 (best bge-reranker run) | 64.94 | 47.98 | **yes** | `header_depth_results.json` |
+| swap reranker → Qwen3-Reranker-0.6B, depth 50, α=0.75 | **70.33** | 50.81 | **yes** | `reranker_swap_qwen3.json` |
+| fixed pipeline v1 (Qwen3, α=1, no fusion) | 70.30 | 51.28 | **yes** | `text_recall_pipeline.json` |
+
+Rows 10–16 share one oracle pool: swapping the reranker, adding fusion, adding a provenance
+header or changing depth do **not** remove the oracle assumption, so they cannot be compared
+with rows 1–9 as if the same information were available to both.
 
 ---
 
@@ -156,9 +174,14 @@ the first masks a full-length 5,230 ranking, the second sorts only the ~173 allo
 the unstable `np.argsort` breaks exact float32 score ties differently at the two array
 lengths (one top-10 item swaps in 9 of 1,185 records, 0.13pp).
 
-**Conclusion.** Structured priors beat a stronger model by an order of magnitude: the filter
-adds +23.03pp over unfiltered hybrid (37.91 → 60.94), and +22.62pp over unfiltered BGE
-(38.32 → 60.94). Filtered BM25 (54.85) lands on the paper's filtered-BM25 number (55.0).
+**Conclusion.** On the oracle-filtered pool, structured priors beat a stronger model by an
+order of magnitude: the filter adds +23.03pp over unfiltered hybrid (37.91 → 60.94), and
++22.62pp over unfiltered BGE (38.32 → 60.94). Filtered BM25 (54.85) lands on the paper's
+filtered-BM25 number (55.0). The oracle is doing the work here, not the ranker: with the
+filing identity known, the pool shrinks from 5,230 to ~173 candidates. What this experiment
+supports is "structured priors are worth more than a better reranker when the metadata is
+available", not "+22.62pp for a deployable pipeline"; the query-side cost of recovering
+`(ticker, year, doc_type)` is not measured in this repo.
 
 ### 3.5 Filter-first reranking, score fusion and depth 50
 
@@ -226,10 +249,12 @@ recipe (α=1, no fusion).
 
 Fixed pipeline v1 also reports R@20 79.60, R@50 86.03, hit@20 91.05, hit@50 94.26.
 
-**Conclusion.** A generative cross-encoder (Qwen3-Reranker-0.6B) improves R@10 by +5.39pp over
-bge-reranker-v2-m3 at the same depth and header (64.94 → 70.33); the simpler α=1 setting is
-within 0.04pp of the tuned α (70.30 vs 70.33), so fixed pipeline v1 (α=1) is what the repo
-recommends.
+**Conclusion.** On the oracle-filtered pool, a generative cross-encoder (Qwen3-Reranker-0.6B)
+improves R@10 by +5.39pp over bge-reranker-v2-m3 at the same depth and header (64.94 → 70.33);
+the simpler α=1 setting is within 0.04pp of the tuned α (70.30 vs 70.33), so fixed pipeline v1
+(α=1) is what the repo recommends. That 70.33 is +38.30pp over unfiltered BM25 (32.03) — a
+number that mixes a ranking gain with an oracle gain and should not be quoted as an
+end-to-end improvement. The same recipe on the unfiltered pool has not been run here.
 
 ### 3.8 Error decomposition and C-class fixes
 
@@ -307,8 +332,9 @@ python c_fix_context_meta.py
 python c_fix_stacking.py
 ```
 
-`python verify_results.py` (repo root, stdlib only) checks every value quoted in this README
-against the shipped `results/*.json`. CI runs it on every push (`.github/workflows/verify.yml`).
+`python verify_results.py` (repo root, stdlib only) re-checks the result tables and listed
+prose anchors in this README against the shipped `results/*.json`; `python selftest_verify.py`
+mutation-tests those README checks. CI runs both on every push (`.github/workflows/verify.yml`).
 
 ## 5. Shipped results files
 
@@ -354,7 +380,11 @@ against the shipped `results/*.json`. CI runs it on every push (`.github/workflo
   the reranker choice were selected on this set; no held-out tuning split and no confidence
   intervals or significance tests are reported.
 - **Oracle-conditioned pieces.** The in-record pool `L_r` comes from labels, and the metadata
-  filter assumes the filing identity `(ticker, year, doc_type)` of the query is known.
+  filter assumes the filing identity `(ticker, year, doc_type)` of the query is known. The
+  §2 rows 10–16 — including every headline best number (**60.94**, **70.33**, **70.30**) —
+  sit on that filter's 173-candidate pool, so they are ceilings conditional on metadata being
+  given, not end-to-end results. Nothing in this repo measures how much `(ticker, year,
+  doc_type)` extraction from the raw question would cost or how often it would be wrong.
 
 ## 8. Notes on provenance
 
