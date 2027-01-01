@@ -367,6 +367,16 @@ mutation-tests those README checks. CI runs both on every push (`.github/workflo
 - Depth 20 → 50 under the best header setting: ~0.4pp only.
 - Query rewrite: sparse +8.88/+8.93pp; not a substitute for the metadata filter.
 
+## Audit artifacts
+
+Retrospective application of the [Financial RAG Evaluation & Audit Framework](https://github.com/ElvisChen-goodday/financial-rag-eval):
+
+- [Evaluation Card](docs/evaluation-card.md) — claim, population, configuration, oracle conditions and boundaries
+- [Claim Register](docs/claim-register.csv) — claim → artifact → verifier → limitation
+- [G0–G5 Gap Audit](docs/gap-audit.md) — what is supported by shipped artifacts vs what remains partial
+
+These documents do not change the reported results.
+
 ## 7. Limitations
 
 - **One dense vector per passage with hard truncation.** With the bge-m3 tokenizer the pooled
